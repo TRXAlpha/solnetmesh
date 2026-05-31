@@ -451,7 +451,7 @@
     <div class="about-scroll no-scroll" id="aboutScroll">
       <div class="about-content">
         <h1>About Chris</h1>
-        <p>I'm a <span class="highlight">15-year-old inventor</span> passionate about building things at the intersection of hardware and AI. My work focuses on creating autonomous systems that respect privacy and push the boundaries of what's possible with edge computing.</p>
+        <p>I'm a <span class="highlight">16-year-old inventor</span> passionate about building things at the intersection of hardware and AI. My work focuses on creating autonomous systems that respect privacy and push the boundaries of what's possible with edge computing.</p>
         
         <p>From running local LLMs on Raspberry Pi clusters to designing credit-card-sized gaming devices, I explore how technology can be both powerful and personal. I believe the future of computing is distributed, private, and surprisingly small.</p>
         
@@ -511,13 +511,9 @@ Ghost exists to make my own projects safer to iterate on — not to be a product
 <h3>Receipts (what you can verify fast)</h3>
 <ul>
   <li><strong>Repos</strong>:
-    <ul>
-      <li><a href="https://github.com/TRXAlpha/ghost-core" style="color:var(--accent)">github.com/TRXAlpha/ghost-core</a></li>
-      <li><a href="https://github.com/TRXAlpha/ghost-agent" style="color:var(--accent)">github.com/TRXAlpha/ghost-agent</a></li>
-      <li><a href="https://github.com/TRXAlpha/ai-firewall" style="color:var(--accent)">github.com/TRXAlpha/ai-firewall</a></li>
-      <li><a href="https://github.com/TRXAlpha/pocketghostos" style="color:var(--accent)">github.com/TRXAlpha/pocketghostos</a></li>
-      <li><a href="https://github.com/TRXAlpha/r2d2-ghost-node" style="color:var(--accent)">github.com/TRXAlpha/r2d2-ghost-node</a></li>
-    </ul>
+  <ul id="latestPublicRepos">
+    <li>Loading latest public projects…</li>
+  </ul>
   </li>
   <li><strong>Artifacts</strong>:
     <ul>
@@ -874,6 +870,36 @@ If you want a technical review, send: repo link, constraints, and one specific q
 `
   }
 ];
+
+async function renderLatestPublicRepos() {
+  const list = document.getElementById('latestPublicRepos');
+  if (!list) return;
+
+  try {
+    const res = await fetch('https://api.github.com/users/TRXAlpha/repos?sort=updated&direction=desc&per_page=6&type=owner');
+    if (!res.ok) throw new Error(`GitHub API request failed with status ${res.status}`);
+
+    const repos = await res.json();
+    const publicRepos = repos.filter((repo) => !repo.private && !repo.fork).slice(0, 6);
+
+    if (!publicRepos.length) {
+      list.innerHTML = '<li>No public repositories found.</li>';
+      return;
+    }
+
+    list.innerHTML = publicRepos
+      .map((repo) => `
+        <li>
+          <a href="${repo.html_url}" style="color:var(--accent)" target="_blank" rel="noopener noreferrer">${repo.full_name}</a>
+        </li>
+      `)
+      .join('');
+  } catch (error) {
+    list.innerHTML = '<li><a href="https://github.com/TRXAlpha?tab=repositories" style="color:var(--accent)">github.com/TRXAlpha?tab=repositories</a></li>';
+  }
+}
+
+renderLatestPublicRepos();
 
 
 // =========================

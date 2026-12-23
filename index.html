@@ -38,8 +38,7 @@
     <h2 id="ghost-t">Ghost</h2>
     <p class="claim">A private assistant, written in Rust, that runs on a 4 GB laptop graphics card.</p>
     <p>Ghost runs a Qwen 3.5 4B model on my own PC. The harness I built around it is Rust, about 18,000 lines: exact math, dates, web search, voice, reminders, and a yes from me before any risky action. While I am away it rewrites its own instructions and keeps a change only if frozen tests say it is better.</p>
-    <dl><div><dt>What backs it up</dt><dd>Tools took it from 13 to 23 right answers out of 23, in a third of the time. Web injection attacks that leak data: 23 of 40 before, 0 of 40 now. About 50 tokens a second, up from under 20, after I moved to RustingStrata, a Rust engine written by others. A follow-up in a long chat starts in 0.31 s instead of 7.9 s.</dd></div><div><dt>What it can’t do</dt><dd>Those are my own tests, not an independent benchmark. It runs on Windows only, and the code is private for now.</dd></div></dl>
-    <p class="ps"><b>P.S.</b> Nearly everything I build ends up plugged into Ghost. Nobody asked Ghost.</p>
+    <dl><div><dt>What backs it up</dt><dd>Tools took it from 13 to 23 right answers out of 23, in a third of the time. Web injection attacks that leak data: 23 of 40 before, 0 of 40 now. About 50 tokens a second, up from under 20, after I moved to RustingStrata, a Rust engine written by others. A follow-up in a long chat starts in 0.31 s instead of 7.9 s.</dd></div><div><dt>What it can’t do</dt><dd>Those are my own tests, not an independent benchmark. It runs on Windows only, and the code is private for now. It also can’t stop me from plugging every other project into it.</dd></div></dl>
     <p class="when">Local AI, 2026</p>
     <p class="cap">The gate stays shut until Ghost gets a yes. You can press it.</p>
   </div>
@@ -50,9 +49,8 @@
   <div class="say">
     <h2 id="tars-t">Mini TARS</h2>
     <p class="claim">A small walking robot, meant to be Ghost’s body.</p>
-    <p>A desk-sized TARS from Interstellar: an ESP32, two servos and a printed body.<!-- placeholder: <span style="display:block;margin-top:12px;padding:30px 12px;border:1px dashed currentColor;text-align:center">Video of it walking goes here</span> --></p>
+    <p>A desk-sized TARS from Interstellar: an ESP32, a printed body and two servos. These are the second two. The first two gave their gears for science.<!-- placeholder: <span style="display:block;margin-top:12px;padding:30px 12px;border:1px dashed currentColor;text-align:center">Video of it walking goes here</span> --></p>
     <dl><div><dt>What backs it up</dt><dd>It learned a walk in a simulator.</dd></div><div><dt>What it can’t do</dt><dd>The real robot is not finished, so there is no video of it yet.</dd></div></dl>
-    <p class="ps"><b>P.S.</b> Casualties so far: two SG90 servos, both with stripped gears. They are remembered.</p>
     <p class="when">Robot, in progress, 2026</p>
     <p class="cap">In a simulator everything is flat, also the ball. So far, the walk works only in there.</p>
   </div>
@@ -63,10 +61,9 @@
   <div class="say">
     <h2 id="ignis-t">IGNIS</h2>
     <p class="claim">An AI that finds where flames stop burning in orbit.</p>
-    <p>Spacecraft materials are fire-tested on Earth. IGNIS reads NASA’s own experiments from orbit and checks if the Earth test can be trusted. Not always. Acrylic plastic kept burning in orbit with less oxygen than the Earth limit.</p>
+    <p>Spacecraft materials are fire-tested on Earth. IGNIS reads NASA’s own experiments from orbit, so I did not have to set anything on fire, and checks if the Earth test can be trusted. Not always. Acrylic plastic kept burning in orbit with less oxygen than the Earth limit.</p>
     <dl><div><dt>What backs it up</dt><dd>158 observations from 13 NASA documents and datasets. Each one is traced to its page, figure point or table cell.</dd></div><div><dt>What it can’t do</dt><dd>No answer for Moon or Mars air. Nobody has flown those fire tests yet, so it says “not enough data”.</dd></div></dl>
     <p class="go"><a href="https://ignis-ai.study">Open IGNIS</a><a href="https://youtu.be/V2qWEVosrpI">Watch the 27 s video</a><a href="https://github.com/TRXAlpha/ignis">Code</a></p>
-    <p class="ps"><b>P.S.</b> I set nothing on fire. NASA did that part.</p>
     <p class="when">NASA Space Apps Challenge, 2026</p>
     <p class="cap">The ball is the oxygen level. Below 15.4%, acrylic on Earth goes out. In orbit it still burns at 13.6%.</p>
   </div>
@@ -80,7 +77,6 @@
     <p>Runs next to AdGuard Home or Pi-hole on a Raspberry Pi. It flags a camera that starts calling home on a timer, or a laptop that hides data in DNS lookups. Blocking is opt-in, and every kind of blocking starts as a dry run.</p>
     <dl><div><dt>What backs it up</dt><dd>I replayed the DNS traffic of 83 real infections. The behaviour rules alone flagged 53% of them.</dd></div><div><dt>What it can’t do</dt><dd>It has run on my own network since October and has not caught a real infection. There was none to catch.</dd></div></dl>
     <p class="go"><a href="https://github.com/TRXAlpha/ghostwall">Install it from GitHub</a></p>
-    <p class="ps"><b>P.S.</b> It is very patient. It is still waiting for its first villain.</p>
     <p class="when">Home network security, 2026, beta</p>
     <p class="cap">Every dot is a DNS request. One device calls home on a timer. It gets boxed in, the rest stay online.</p>
   </div>
@@ -92,9 +88,8 @@
     <h2 id="chronon-t">Chronon</h2>
     <p class="claim">It finds the signals that agree across three maps of one universe.</p>
     <p>Four of us built it. One map shows heat left over from the Big Bang, one shows galaxies, one shows bent light. A random blob in one map means nothing. The same blob in all three is worth a second look.</p>
-    <dl><div><dt>What backs it up</dt><dd>It found the structure we planted, scored it 0.95 for agreement, and ranked it against 100 ordinary universes.</dd></div><div><dt>What it can’t do</dt><dd>All three maps are synthetic, on purpose. It claims no new physics.</dd></div></dl>
+    <dl><div><dt>What backs it up</dt><dd>It found the structure we planted, which still felt like a discovery, scored it 0.95 for agreement, and ranked it against 100 ordinary universes.</dd></div><div><dt>What it can’t do</dt><dd>All three maps are synthetic, on purpose. It claims no new physics.</dd></div></dl>
     <p class="go"><a href="chronon/">How Chronon works</a><a href="https://github.com/GamerBossX12345/Chronon">Code</a></p>
-    <p class="ps"><b>P.S.</b> We made a fake universe, hid something in it, and were thrilled to find it.</p>
     <p class="when">From Algorithms to Neurons hackathon, 2026</p>
     <p class="cap">Three maps slide until the same clump lines up in all of them. Only then can the ball fall.</p>
   </div>
@@ -104,13 +99,12 @@
   <div class="mach" data-m="ftc"><p class="foot" data-at="11,21.6">3 of 4. The miss is the mechanics’ fault: the flywheel isn’t heavy enough.</p></div>
   <div class="say">
     <h2 id="ftc-t">FTC robots</h2>
-    <p class="claim">Robots that drive themselves for the first 30 seconds.</p>
-    <p>I write the robot code, in Java. Last season with Hex #19143, now with Helix #17860. This season’s job is a camera that turns to follow AprilTags, the printed markers that tell a robot where it is.</p>
-    <dl><div><dt>What backs it up</dt><dd>For the Decode season I wrote the autonomous routines for both alliances, two driver-control programs and the sorter controller.</dd></div></dl>
-    <p class="go"><a href="ftc/">Season and code</a><a href="https://github.com/TRXAlpha/helix-17860-biobuzz">Helix 2026-27 code</a></p>
-    <p class="ps"><b>P.S.</b> This page is not my first rolling ball. I built a tilting ball maze for our team’s pit.</p>
+    <p class="claim">A robot that finds the hive, aims and fires on its own.</p>
+    <p>This season’s game is BIOBUZZ: launch yellow balls, called pollen, into a hive until it tips over. I write the code for Helix #17860, in Java. A camera finds the four AprilTags on a hive cell, the turret turns to it and corrects while the robot drives, and the distance sets the flywheel speed. For the first 30 seconds of a match there is no driver at all.</p>
+    <dl><div><dt>Last season: Decode</dt><dd>With Hex #19143. Purple and green balls into a goal, with extra points for the right colour order. I wrote the autonomous routines for both alliances, two driver-control programs and the controller that turns the sorter. Our pit also got a tilting ball maze, so this page was probably unavoidable.</dd></div></dl>
+    <p class="go"><a href="https://github.com/TRXAlpha/helix-17860-biobuzz">BIOBUZZ code</a><a href="ftc/">Decode season and code</a></p>
     <p class="when">FIRST Tech Challenge, since 2025</p>
-    <p class="cap">Nobody steers this one. It drives up, follows AprilTag 38 and fires all four. Usually three go in.</p>
+    <p class="cap">Autonomous, so nobody is driving. Four pollen on board: find the cell, fire, tip the hive.</p>
   </div>
 </section>
 
@@ -119,7 +113,7 @@
   <div class="say">
     <h2 id="teams-t">Cluster Robotics</h2>
     <p class="claim">FRC team 12613. I am a founder.</p>
-    <div class="pair"><div><h3>Helix</h3><p>FTC team #17860. Robot code, this season.</p></div><div><h3>Hex</h3><p>FTC team #19143. Robot code, last season.</p></div></div>
+    <div class="pair"><div><h3>Helix</h3><p>FTC team #17860. Robot code for BIOBUZZ, this season.</p></div><div><h3>Hex</h3><p>FTC team #19143. Robot code for Decode, last season.</p></div></div>
   </div>
 </section>
 

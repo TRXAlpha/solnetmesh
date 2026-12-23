@@ -6,29 +6,29 @@
 <title>FTC robots | Chris</title>
 <meta name="description" content="The robot code Chris writes for FIRST Tech Challenge.">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1c3158">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<meta name="theme-color" content="#9a2a74">
 <link rel="stylesheet" href="../assets/base.css">
 <style>
+:root{--wall:#9a2a74}
 .journey{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:56px}
 .stage{position:relative;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--raise)}
-.stage .k{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;color:var(--dim)}
-.stage h3{margin:18px 0 4px;font-weight:600;font-size:15px;color:var(--muted)}
+.stage .k{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:15px;color:var(--dim)}
+.stage h3{margin:18px 0 4px;font-weight:600;font-size:18px;color:var(--muted)}
 .stage .res{margin:18px 0 12px;font-weight:600;font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15}
-.stage p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
-.stage.reached{border-color:#4a4532}
+.stage p{margin:0;color:var(--muted);font-size:18px;line-height:1.6}
+.stage.reached{border-color:var(--accent)}
 .stage.reached .k b{color:var(--accent);font-weight:500}
 .journey .arrow{position:absolute;top:50%;width:12px;height:1px;background:var(--accent)}
-.todo{display:inline-block;padding:2px 8px;border:1px dashed #4a4d45;border-radius:var(--r);color:var(--dim);font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:0;line-height:1.6}
+.todo{display:inline-block;padding:2px 8px;border:1px dashed var(--line);border-radius:var(--r);color:var(--dim);font-family:var(--mono);font-size:15px;font-weight:400;letter-spacing:0;line-height:1.6}
 .season-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:56px}
 .season-grid h3,.panel-h{margin:0 0 14px;font-weight:600;font-size:20px;letter-spacing:-.02em}
 .robot{display:grid;gap:12px}
 .cad-embed{width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-radius:var(--r);background:var(--raise)}
-.cap{margin:8px 0 0;font-size:13px;color:var(--dim)}
-.code-note{margin:10px 0 56px;font-size:14px;color:var(--muted);max-width:70ch}
+.cap{margin:8px 0 0;font-size:16px;color:var(--dim)}
+.code-note{margin:10px 0 56px;font-size:17px;color:var(--muted);max-width:70ch}
 .diplomas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:56px}
 .diplomas figure{margin:0}
-.diplomas figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
+.diplomas figcaption{margin-top:8px;font-size:16px;color:var(--muted)}
 .gallery{columns:4 240px;column-gap:12px}
 .gallery .media{margin-bottom:12px;break-inside:avoid}
 @media (max-width:860px){
@@ -43,7 +43,7 @@
   <div class="wrap">
     <a class="brand" href="../">Chris</a>
     <ul class="links">
-      <li><a href="../#work">Work</a></li>
+      <li><a href="../#ghost">Work</a></li>
       <li><a href="../#awards">Awards</a></li>
       <li><a href="../#photos">Photos</a></li>
     </ul>
@@ -78,7 +78,7 @@
     <div class="gallery" id="team-gallery"></div>
   </section>
 </main>
-<footer class="wrap foot"><a href="../">Back to the sky</a><a href="https://github.com/TRXAlpha">github.com/TRXAlpha</a></footer>
+<footer class="wrap foot"><a href="../">Back to the ball</a><a href="https://github.com/TRXAlpha">github.com/TRXAlpha</a></footer>
 
 <script src="../assets/base.js"></script>
 <script>

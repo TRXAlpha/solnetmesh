@@ -6,31 +6,31 @@
 <title>Chronon, find the signals that agree | Chris</title>
 <meta name="description" content="Chronon: a hackathon research tool that looks for the same hidden structure across three pictures of a universe, and checks how often that happens by chance.">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1c3158">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<meta name="theme-color" content="#2453c0">
 <link rel="stylesheet" href="../assets/base.css">
 <style>
+:root{--wall:#2453c0}
 .wide{margin:8px 0 0}
 .wide img{width:100%;border-radius:var(--r);border:1px solid var(--line)}
-.wide figcaption,.cap{margin-top:12px;font-size:14px;color:var(--muted);max-width:70ch}
+.wide figcaption,.cap{margin-top:12px;font-size:17px;color:var(--muted);max-width:70ch}
 .probes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
 .probe-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:22px}
 .probe-list li{padding-left:16px;border-left:2px solid var(--line)}
 .probe-list b{display:block;font-weight:600;font-size:17px;margin-bottom:4px}
-.probe-list span{color:var(--muted);font-size:15px;line-height:1.55}
+.probe-list span{color:var(--muted);font-size:18px;line-height:1.55}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .steps li{list-style:none;padding:20px;border-right:1px solid var(--line)}
-.steps li:last-child{border-right:0;background:#1a1810}
+.steps li:last-child{border-right:0;background:var(--raise)}
 .steps{margin:0;padding:0}
-.steps .v{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:10px}
+.steps .v{font-family:var(--mono);font-size:15px;color:var(--dim);margin-bottom:10px}
 .steps li:last-child .v{color:var(--accent)}
 .steps h4{margin:0 0 8px;font-weight:600;font-size:16px}
-.steps p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.steps p{margin:0;color:var(--muted);font-size:17px;line-height:1.55}
 .guard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
 .guard ul{margin:0;padding-left:18px;color:var(--text);font-size:16px;line-height:1.7}
 .guard li{margin-bottom:8px}
 .guard li span{color:var(--muted)}
-.todo{display:inline-block;padding:2px 8px;border:1px dashed #4a4d45;border-radius:var(--r);color:var(--dim);font-family:var(--mono);font-size:12px}
+.todo{display:inline-block;padding:2px 8px;border:1px dashed var(--line);border-radius:var(--r);color:var(--dim);font-family:var(--mono);font-size:15px}
 @media (max-width:980px){
   .probes,.guard{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
@@ -43,7 +43,7 @@
   <div class="wrap">
     <a class="brand" href="../">Chris</a>
     <ul class="links">
-      <li><a href="../#work">Work</a></li>
+      <li><a href="../#ghost">Work</a></li>
       <li><a href="../#awards">Awards</a></li>
       <li><a href="../#photos">Photos</a></li>
     </ul>
@@ -118,7 +118,7 @@
     </div>
   </section>
 </main>
-<footer class="wrap foot"><a href="../">Back to the sky</a><a href="https://github.com/TRXAlpha">github.com/TRXAlpha</a></footer>
+<footer class="wrap foot"><a href="../">Back to the ball</a><a href="https://github.com/TRXAlpha">github.com/TRXAlpha</a></footer>
 <script src="../assets/base.js"></script>
 <script>
 document.querySelectorAll('.ib').forEach(e => e.outerHTML = ICON.back);

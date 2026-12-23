@@ -1,0 +1,86 @@
+/* One ball, twelve walls. --r is the radius of the ball. run.js sets it, and the machines are measured in it. */
+@font-face{font-family:"League Spartan";font-weight:100 900;font-display:swap;src:url(font/league-spartan.woff2) format("woff2")}
+:root{--r:calc(100vw/26);--gut:clamp(20px,4.4vw,72px);--drop:4.5vw}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{position:relative;overflow-x:clip;background:#ca2963;color:#fff;font:400 19px/1.48 "League Spartan","Century Gothic",Futura,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}a:hover{text-decoration-thickness:4px}
+button{font:inherit;color:inherit;cursor:pointer}ul{list-style:none}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffbf12;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:var(--gut);top:-70px;z-index:9;background:#fff;color:#17121f;padding:10px 16px}.skip:focus{top:12px}
+.stage{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#run{position:absolute;left:0;top:0;width:100%;height:calc(100lvh + 280px)}
+#ruler{position:absolute;visibility:hidden;width:0;height:100lvh}
+main{position:relative}
+
+/* the name */
+.hero{min-height:calc(100svh - 2.4*var(--r));display:flex;flex-direction:column;padding-bottom:calc(var(--drop) + 3*var(--r))}
+nav{display:flex;flex-wrap:wrap;gap:2px clamp(14px,2.4vw,34px);padding:20px var(--gut);font-size:17px}
+nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
+#sound{margin-left:auto;background:none;border:0;padding:6px 0}#sound:hover{text-decoration:underline;text-underline-offset:.2em}
+.word{width:calc(22.3*var(--r));height:calc(7*var(--r));margin:clamp(34px,13vh,150px) 0 0 var(--gut);font-size:calc(9.72*var(--r));font-weight:800;line-height:.72;letter-spacing:-.01em}
+.word span{opacity:0}
+.intro{padding:calc(1.9*var(--r)) calc(3.8*var(--r)) 0 var(--gut)}
+.tag{font-weight:700;font-size:clamp(33px,3.6vw,58px);line-height:1.02;letter-spacing:-.035em;max-width:13em;text-wrap:balance}
+.intro p+p{margin-top:18px;max-width:34ch}
+.hint{font-weight:600}
+
+/* a machine and its text */
+.act{position:relative;padding:calc(var(--drop) + .4*var(--r)) 0 calc(var(--drop) + 3.6*var(--r))}
+.mach{position:relative;width:calc(26*var(--r));height:calc(22.8*var(--r));margin-inline:auto}
+.mach.short{height:calc(13.6*var(--r))}.mach.mid{height:calc(17*var(--r))}
+.say{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:0 calc(3.7*var(--r)) 0 var(--gut)}
+h2{font-weight:800;font-size:clamp(58px,7.3vw,122px);line-height:.88;letter-spacing:-.04em;text-wrap:balance}
+.claim{font-weight:600;font-size:clamp(25px,2.05vw,33px);line-height:1.14;letter-spacing:-.02em;margin:16px 0 14px;max-width:22em;text-wrap:balance}
+.say>p:not(.claim){max-width:44ch}
+.cap{order:-1;text-wrap:pretty;font-size:17px;line-height:1.36;margin:0 0 34px;padding-left:20px;text-indent:-20px}
+.cap::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;background:#ffbf12}
+dl{display:grid;gap:14px;margin:22px 0 0;max-width:46ch;line-height:1.42}dt{font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;font-weight:700;font-size:20px}
+.when{margin-top:18px;font-size:17px}
+.lab{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:max(13px,calc(.62*var(--r)));line-height:1.1;white-space:nowrap}
+.yes{position:absolute;transform:translate(-50%,-50%);width:calc(7.4*var(--r));height:calc(4.2*var(--r));background:none;border:0;border-radius:calc(1.1*var(--r))}
+
+/* no machine here, the ball takes a shelf or the stairs */
+.lane{height:calc(7.4*var(--r))}
+.teams h2{font-size:clamp(66px,9.6vw,164px)}
+.pair{display:flex;flex-wrap:wrap;gap:22px 56px;margin-top:30px}.pair h3,.list h4{font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.list h3{font-weight:600;font-size:clamp(25px,2.05vw,33px);line-height:1.1;letter-spacing:-.02em;margin:52px 0 22px}
+.list li+li{margin-top:28px}.list li p{margin-top:5px}.list .when{margin-top:5px}
+article{margin-top:34px}article h3{font-size:24px;line-height:1.12;letter-spacing:-.02em}article p{max-width:44ch;margin-top:5px}article .when{margin:3px 0 0}
+.awards h2,.photos h2,.end h2{font-size:clamp(42px,4.4vw,74px);line-height:.96;letter-spacing:-.045em}
+
+/* photos */
+.filters{display:flex;flex-wrap:wrap;gap:2px 24px;padding:44px var(--gut) 16px}
+.filters button{background:none;border:0;padding:8px 0}.filters button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:#ffbf12;text-underline-offset:.4em}
+.wall{--h:78px;display:flex;flex-wrap:wrap;gap:5px;padding:0 5px;margin-bottom:calc(1*var(--drop))}
+.wall button{background:#0e0a16;flex:calc(var(--r)*var(--k)) 1 calc(var(--r)*var(--k)*var(--h));max-width:calc(var(--r)*var(--h)*2.7);border:0;padding:0;overflow:hidden;cursor:zoom-in}
+.wall img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:var(--r);transition:filter .25s}.wall button:hover img{filter:brightness(1.18)}.wall button:focus-visible{outline-offset:-4px}
+dialog{border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0a0710;color:#fff}dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain;touch-action:pan-y;user-select:none}
+.v-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding:18px var(--gut) 22px}.v-bar .when{margin-top:2px}.v-btn{display:flex;gap:24px;align-items:center}.v-btn button{background:none;border:0;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+
+/* the end */
+.end{min-height:100lvh;padding-bottom:80px}
+.end .say{padding-right:var(--gut)}.end .mach{margin-top:calc(.6*var(--r))}
+
+@media (min-width:900px){
+  :root{--drop:3.4vw}
+  .hero{min-height:calc(100svh - 34px)}
+  .word{margin:clamp(20px,5vh,64px) 0 0 var(--gut)}
+  .intro{width:min(calc(22*var(--r)),52vw);padding:calc(1.5*var(--r)) 0 0 var(--gut)}
+  .act{display:grid;grid-template-columns:minmax(0,1fr) calc(26*var(--r));align-items:center;min-height:100vh;padding:calc(var(--drop) + 2*var(--r)) 0 calc(var(--drop) + 3*var(--r))}
+  .mach{grid-area:1/2;margin:0}.say{grid-area:1/1;padding:0 calc(1.2*var(--r)) 0 var(--gut)}
+  .flip{grid-template-columns:calc(26*var(--r)) minmax(0,1fr)}.flip .mach{grid-area:1/1}.flip .say{grid-area:1/2;padding:0 var(--gut) 0 calc(1.2*var(--r))}
+  .cap{order:9;margin:30px 0 0}
+  .lane{width:calc(8*var(--r));height:auto;align-self:stretch}
+  .teams{grid-template-columns:minmax(0,1fr) calc(8*var(--r));min-height:74vh}.teams .lane{grid-area:1/2}
+  .list{grid-template-columns:calc(8*var(--r)) minmax(0,1fr)}.list .lane{grid-area:1/1}.list .say{grid-area:1/2;padding:0 var(--gut) 0 calc(1.2*var(--r))}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3.4vw,60px);width:100%}.list h3{margin:44px 0 20px}
+  .photos{padding-bottom:var(--drop)}.photos .filters,.photos .wall{grid-column:1/-1}.wall{--h:clamp(150px,15vw,230px)}
+  .end{grid-template-rows:calc(17.55*var(--r)) auto;align-content:center}.end .mach{grid-area:1/2/3/3;margin:0;align-self:start}.end .say{grid-area:1/1;align-self:end;margin-bottom:-.9em}.end .mach+.say{grid-area:2/1;align-self:start;margin:0;padding-top:calc(1.7*var(--r))}.end h2{font-size:clamp(56px,6.2vw,104px)}
+}
+/* no WebGL: plain painted walls, and the dot stays a dot */
+.flat .stage,.flat .mach,.flat .lane,.flat .cap,.flat .hint{display:none}.flat .word span{opacity:1}.flat [data-wall]{background:var(--wall)}.flat .act{display:block;padding:90px 0}.flat .end h2 .sr{position:static;clip-path:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

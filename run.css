@@ -3,7 +3,7 @@
 :root{--r:calc(100vw/26);--gut:clamp(20px,4.4vw,72px);--drop:4.5vw}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{position:relative;overflow-x:clip;background:#ca2963;color:#fff;font:400 19px/1.48 "League Spartan","Century Gothic",Futura,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{position:relative;overflow-x:clip;background:#ca2963;color:#fff;font:400 clamp(19px,1.12vw,24px)/1.48 "League Spartan","Century Gothic",Futura,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}a:hover{text-decoration-thickness:4px}
 button{font:inherit;color:inherit;cursor:pointer}ul{list-style:none}[hidden]{display:none!important}
 :focus-visible{outline:3px solid #ffbf12;outline-offset:4px}
@@ -24,7 +24,7 @@ nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
 .intro{padding:calc(1.9*var(--r)) calc(3.8*var(--r)) 0 var(--gut)}
 .tag{font-weight:700;font-size:clamp(33px,3.6vw,58px);line-height:1.02;letter-spacing:-.035em;max-width:13em;text-wrap:balance}
 .intro p+p{margin-top:18px;max-width:34ch}
-.hint{font-weight:600}
+.hint{font-weight:600;text-wrap:balance}
 
 /* a machine and its text */
 .act{position:relative;padding:calc(var(--drop) + .4*var(--r)) 0 calc(var(--drop) + 3.6*var(--r))}
@@ -34,7 +34,7 @@ nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
 h2{font-weight:800;font-size:clamp(58px,7.3vw,122px);line-height:.88;letter-spacing:-.04em;text-wrap:balance}
 .claim{font-weight:600;font-size:clamp(25px,2.05vw,33px);line-height:1.14;letter-spacing:-.02em;margin:16px 0 14px;max-width:22em;text-wrap:balance}
 .say>p:not(.claim){max-width:44ch}
-.cap{order:-1;text-wrap:pretty;font-size:17px;line-height:1.36;margin:0 0 34px;padding-left:20px;text-indent:-20px}
+.cap{order:-1;text-wrap:pretty;font-size:.9em;line-height:1.36;margin:0 0 34px;padding-left:20px;text-indent:-20px}
 .cap::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;background:#ffbf12}
 dl{display:grid;gap:14px;margin:22px 0 0;max-width:46ch;line-height:1.42}dt{font-weight:700}
 .go{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;font-weight:700;font-size:20px}

@@ -173,7 +173,7 @@ const mesh = build => {
 /* k: 0 = painted like the wall, 1 = own colour, 2 = the ball, 3 = flame */
 const item = (m, o) => { const it = { m, x: 0, y: 0, z: 0, s: r, a: 0, sx: 1, sy: 1, sz: 1, wob: 0, k: 0, c: WHITE, al: 1, dim: 1, cast: true, on: true, spin: false, ...o }; items.push(it); return it; };
 const prog = s => clamp((K - s.k0) / (s.k1 - s.k0));
-let K = 0;
+let K = 0, busy = 0;
 
 /* ---------- one machine per project. A machine is 26 units wide. The ball has radius 1. ---------- */
 const MACHINES = {
@@ -263,20 +263,47 @@ const MACHINES = {
       [top, -2.3 * Math.cos(q * 8) * d, 2.3 * Math.cos(q * 5) * d].forEach((v, i) => { const x = m.at(13 + v, 0)[0]; if (!i && q > 0 && q < 1) ball.extra = (x - m.at(15.3, 0)[0]) / -r; plate[i].x = x; strip[i].forEach(t => { t.x = x; }); });
     });
   },
-  /* the camera follows the tag, then the robot shoots */
+  /* the camera follows the tag, then the robot fires all four: the ball and three preloads. One misses. */
   ftc(m) {
-    const s = m.shelf([.4, 4], [3.9, 4.5]); m.shelf([1, 19.4], [16.4, 19.4], .5); const TAG = ['00000000', '00011100', '01110010', '01100100', '01101100', '00000100', '01100010', '00000000'];
+    m.shelf([1, 19.4], [16.4, 19.4], .5); const TAG = ['00000000', '00011100', '01110010', '01100100', '01101100', '00000100', '01100010', '00000000'];
     const wheel = [0, 1].map(() => m.part(o => { prism(o, oval(1.35), .3, 2.3, .16); for (let i = 0; i < 3; i++) { const q = i * 2.0944; prism(o, oval(.2, .2, 10, .8 * Math.cos(q), .8 * Math.sin(q)), 2.3, 2.5, .04); } }, 0, 18)), base = m.part(o => prism(o, soft(8, 1.9, .5), .2, 1.9, .12), 0, 16.6, { k: 1 });
-    const gun = m.part(o => { prism(o, box(-1.55, -4.6, -1.15, .6), .1, 2.2); prism(o, box(1.15, -4.6, 1.55, .6), .1, 2.2); prism(o, oval(1.75), .1, .7, .1); prism(o, box(-1.55, .5, 1.55, 1), .1, 2.2); }, 0, 14.8), eye = m.part(o => { prism(o, oval(.62), 2.2, 2.7, .1); }, 0, 0, { k: 1, c: INK });
+    /* the left side of the launcher is open near the bottom: that is where the hopper feeds it */
+    const gun = m.part(o => { prism(o, box(-1.55, -4.6, -1.15, -1.8), .1, 2.2); prism(o, box(1.15, -4.6, 1.55, .6), .1, 2.2); prism(o, oval(1.75), .1, .7, .1); prism(o, box(-1.55, .5, 1.55, 1), .1, 2.2); }, 0, 14.8), eye = m.part(o => { prism(o, oval(.62), 2.2, 2.7, .1); }, 0, 0, { k: 1, c: INK });
+    const bar = (o, [ax, ay], [bx, by]) => { const l = Math.hypot(bx - ax, by - ay), x = -(by - ay) / l * .15, y = (bx - ax) / l * .15; prism(o, [[ax + x, ay + y], [bx + x, by + y], [bx - x, by - y], [ax - x, ay - y]], .1, 2.2, .06); };
+    const hopper = m.part(o => { bar(o, [-1.75, -1], [-3.86, -5.3]); bar(o, [-3.86, -5.3], [-3.45, -5.9]); bar(o, [-3.86, .2], [-5.92, -4.0]); bar(o, [-5.92, -4.0], [-6.05, -4.7]); bar(o, [-3.86, .2], [-2.1, .8]); }, 0, 14.8);
     const tile = m.part(o => prism(o, box(-3.1, -3.1, 3.1, 3.1), 0, .7, .1), 20.6, 5.2, { k: 1 }), code = m.part(o => { const c = 6.2 / 10; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if (TAG[y][x] === '0') cap(o, box(-3.1 + (x + 1) * c, -3.1 + (y + 1) * c, -3.1 + (x + 2) * c + .004, -3.1 + (y + 2) * c + .004), .71); }, 20.6, 5.2, { k: 1, c: INK, cast: false });
     m.st(box(17.4, 12.6, 17.8, 15.3), 0, 2.4); m.st(box(24.1, 10.4, 24.5, 18), 0, 2.4); m.st([[17.4, 15.1], [21.5, 16.1], [21.5, 16.55], [17.4, 15.55]], 0, 2.4); const net = x => lerp(15.1, 16.1, (x - 17.4) / 4.1) - 1.02;
-    const line = Array.from({ length: 10 }, () => m.paint(o => cap(o, oval(.15, .15, 10), .015), 0, 0, WHITE)), x0 = 5.6, x1 = 7.6;
-    const tagY = t => 5.2 + 1.4 * Math.sin(t * PI * 2.5) * (1 - t * .2), want = t => Math.atan2(13, 24.8 - tagY(t)), turn1 = t => ease(.3, 1, t) * .3, turn2 = t => lerp(.3, want(t), ease(0, .25, t)), x = t => lerp(x0, x1, ease(0, 1, t)), seat = (x, g, s = .54) => [x + Math.sin(g) * s, 14.8 - Math.cos(g) * s], g1 = want(1);
-    m.fall(1, 1.7, s(1.7)); m.roll(.8, s, 4.2); m.fall(.9, ...seat(x0, 0)); const drive = m.go(1.3, t => seat(x(t), turn1(t))), aim = m.go(2.6, t => seat(x1, turn2(t))), shot = m.go(.35, t => seat(x1, g1, lerp(.54, 4.7, t * t)), { hit: 1 }), [ax, ay] = seat(x1, g1, 4.7), ty1 = net(20.4);
-    const h = (ty1 - ay + (20.4 - ax) / Math.tan(g1)) / 4; m.go(1.5, t => [lerp(ax, 20.4, t), lerp(ay, ty1, t) - 4 * h * t * (1 - t), 1.15 + 1.1 * Math.sin(PI * t)], { hit: 1 }); m.roll(.6, net, 21.9); m.fall(1, 24.4, 22, { quiet: 1 });
+    /* the preloads that score end up in a tray under the goal */
+    m.st([[17.9, 19.9], [23.2, 19.45], [23.2, 19.9], [17.9, 20.35]], 0, 2.4); m.st(box(17.6, 18.3, 18, 20.35), 0, 2.4); const tray = x => lerp(19.9, 19.45, (x - 17.9) / 5.3) - 1.02;
+    const line = Array.from({ length: 10 }, () => m.paint(o => cap(o, oval(.15, .15, 10), .015), 0, 0, WHITE)), x0 = 6.2, x1 = 8.2;
+    const tagY = t => 5.2 + 1.4 * Math.sin(t * PI * 2.5) * (1 - t * .2), want = t => Math.atan2(20.6 - x1, 24.8 - tagY(t)), turn1 = t => ease(.3, 1, t) * .3, turn2 = t => lerp(.3, want(t), ease(0, .25, t)), x = t => lerp(x0, x1, ease(0, 1, t)), seat = (x, g, s = .54) => [x + Math.sin(g) * s, 14.8 - Math.cos(g) * s], g1 = want(1);
+    /* the queue: place 0 is in the launcher, places 1 to 3 go up the hopper */
+    const slot = (x, g, n) => { const P = [seat(x, g), [x - 2.7, 14.6], [x - 3.6, 12.8], [x - 4.5, 11]], i = Math.min(2, Math.floor(n)), f = n - i; return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]; };
+    const adv = t => ease(.04, .28, t) + ease(.37, .61, t) + ease(.7, .94, t);
+    m.fall(1.3, x0 - 4.5, 11);
+    const drive = m.go(1.2, t => slot(x(t), turn1(t), 3)), aim = m.go(2, t => slot(x1, turn2(t), 3)), load = m.go(1.7, t => slot(x1, g1, 3 - adv(t))), shot = m.go(.35, t => seat(x1, g1, lerp(.54, 4.7, t * t)), { hit: 1 });
+    const [ax, ay] = seat(x1, g1, 4.7), ty1 = net(20.4), h = (ty1 - ay + (20.4 - ax) / Math.tan(g1)) / 4, arc = u => [lerp(ax, 20.4, u), lerp(ay, ty1, u) - 4 * h * u * (1 - u), 1.15 + 1.1 * Math.sin(PI * u)];
+    m.go(1.5, arc, { hit: 1 }); m.roll(.6, net, 21.9); m.fall(1, 24.4, 22, { quiet: 1 });
+    /* where a preload is, w scroll units after it leaves. No tray place means it is the one that misses. */
+    const path = (w, rest) => {
+      if (w < .35) return seat(x1, g1, lerp(.54, 4.7, (w / .35) * (w / .35)));
+      if (w < 1.85) { const u = (w - .35) / 1.5; return rest ? arc(u) : [lerp(ax, 16.6, u), lerp(ay, 11.95, u) - 10.4 * u * (1 - u), 1.15 + 1.1 * Math.sin(PI * u)]; }
+      if (rest) {
+        if (w < 2.35) { const q = lerp(20.4, 21.9, (w - 1.85) / .5); return [q, net(q)]; }
+        if (w < 2.95) { const t = (w - 2.35) / .6; return [lerp(21.9, 22.7, side(t)), lerp(net(21.9), tray(22.7), t * t)]; }
+        const q = lerp(22.7, rest, 1 - Math.pow(1 - clamp((w - 2.95) / .8), 1.8)); return [q, tray(q)];
+      }
+      if (w < 2.65) { const t = (w - 1.85) / .8; return [lerp(16.6, 14.6, t), lerp(11.95, 18.38, t * t) - 4 * t * (1 - t)]; }
+      if (w < 3.1) { const t = (w - 2.65) / .45; return [lerp(14.6, 13.9, t), 18.38 - 2.2 * t * (1 - t)]; }
+      return [lerp(13.9, 13.4, 1 - Math.pow(1 - clamp((w - 3.1) / .4), 2)), 18.38];
+    };
+    const pre = [19.05, 0, 21.05].map(rest => m.part(o => lathe(o, sphere, 28), 0, 0, { k: 2, c: rgb('#54d68c'), z: 1.15 * r, rest })), foot = $('.foot', m.el);
     m.tick(() => {
-      const t = prog(aim), g = t > 0 ? turn2(t) : turn1(prog(drive)), u = prog(shot), kick = u > 0 && u < 1 ? .3 * Math.sin(PI * u) : 0, cx = x(prog(drive)) - kick, ty = tagY(t), ex = cx - Math.cos(g) * 2.3 + Math.sin(g) * 1.4, ey = 14.8 - Math.sin(g) * 2.3 - Math.cos(g) * 1.4;
-      m.put(base, cx, 16.6); wheel.forEach((w, i) => { m.put(w, cx + (i ? 2.7 : -2.7), 18.05); w.a = (cx - x0) / 1.35; }); m.put(gun, cx, 14.8); gun.a = g; m.put(eye, ex, ey); m.put(tile, 20.6, ty); m.put(code, 20.6, ty);
+      const t = prog(aim), g = t > 0 ? turn2(t) : turn1(prog(drive)), u = prog(shot), unit = (shot.k1 - shot.k0) / .35, done = adv(prog(load)), since = i => (K - lerp(load.k0, load.k1, i / 3)) / unit;
+      const jolt = w => w > 0 && w < .35 ? .3 * Math.sin(PI * w / .35) : 0, kick = Math.max(jolt(since(0)), jolt(since(1)), jolt(since(2)), jolt(u * .35)), cx = x(prog(drive)) - kick, ty = tagY(t), ex = cx + Math.cos(g) * 2.3 + Math.sin(g) * 1.4, ey = 14.8 + Math.sin(g) * 2.3 - Math.cos(g) * 1.4;
+      m.put(base, cx, 16.6); wheel.forEach((w, i) => { m.put(w, cx + (i ? 2.7 : -2.7), 18.05); w.a = (cx - x0) / 1.35; }); m.put(gun, cx, 14.8); gun.a = g; m.put(hopper, cx, 14.8); m.put(eye, ex, ey); m.put(tile, 20.6, ty); m.put(code, 20.6, ty);
+      pre.forEach((p, i) => { const w = since(i), q = w > 0 ? path(w, p.rest) : slot(cx, g, Math.max(0, i - done)); m.put(p, q[0], q[1]); p.z = (q[2] || 1.15) * r; p.a = q[0] - x0; });
+      foot.classList.toggle('on', since(1) > 2.5);
       const lock = ease(.22, .4, t) * (1 - u); line.forEach((l, i) => { const q = (i + 1.4) / 13.5; l.on = lock > i / 10; m.put(l, lerp(ex, 20.6, q), lerp(ey, ty, q)); });
     });
   },
@@ -342,6 +369,73 @@ function layout() {
     solid(o => { prism(o, [a, [a[0] + 9 * r, a[1] + .9 * r], [a[0] + 9 * r, a[1] + 1.35 * r], [a[0], a[1] + .45 * r]], 0, 2.3 * r, .08 * r); prism(o, [[b[0] - 9 * r, b[1] + .9 * r], b, [b[0], b[1] + .45 * r], [b[0] - 9 * r, b[1] + 1.35 * r]], 0, 2.3 * r, .08 * r); });
     fall(.8, a[0] + 1.4 * r, s1(a[0] + 1.4 * r)); roll(1, s1, a[0] + 9.3 * r); fall(.7, b[0] - 1.6 * r, s2(b[0] - 1.6 * r)); roll(1, s2, b[0] - 9.3 * r); }
 
+  /* phones: while you read, the ball does not just fall. Every lane has its own toy. */
+  const TOY = { ghost: 'chimes', tars: 'seesaw', ignis: 'spiral', ghostwall: 'pegs', chronon: 'wheels', ftc: 'wheels', teams: 'pegs', more: 'chimes', awards: 'seesaw' };
+  const lane = (kind, yA, yB) => {
+    solid(o => prism(o, box(W - 3.45 * r, yA - r, W - 3.27 * r, yB), 0, 1.5 * r, .05 * r));
+    const first = yA + 3 * r, span = yB - 2 * r - first, moves = [];
+    if (span < 6 * r) return;
+    const thing = (build, o) => item(build.vao ? build : mesh(build), { s: 1, ...o });
+    /* scroll length follows height, so the ball stays about where you are reading */
+    const to = (x, y, o = {}, h = 0, w) => { const [a, b, c] = pos, z0 = c === undefined ? 1.15 * r : c; return go(w || Math.max(.4, Math.abs(y - b) / r + Math.abs(x - a) / r * .25), t => [lerp(a, x, t), lerp(b, y, h ? t : t * (.55 + .45 * t)) - h * r * 4 * t * (1 - t), lerp(z0, 1.15 * r, t)], { quiet: 1, ...o }); };
+    /* a short shake each time the ball passes a thing, in either direction */
+    const touch = (step, f) => { let was, t0 = -1e9; moves.push(now => { const past = K >= step.k1; if (was !== undefined && past !== was) { t0 = now; busy = Math.max(busy, now + 700); } was = past; f(REDUCE ? 0 : Math.max(0, 1 - (now - t0) / 700), past); }); };
+    const count = gap => Math.max(2, Math.floor(span / (gap * r)));
+    if (kind === 'pegs') {
+      const n = count(4.4), peg = mesh(o => prism(o, oval(.46 * r, .46 * r, 22), 0, 2.2 * r, .12 * r));
+      for (let j = 0; j < n; j++) {
+        const y = first + span * j / n, left = j % 2 === 0, x = W - (left ? 2.55 : .5) * r, py = y + 1.18 * r, p = thing(peg, { x, y: py, k: 1, c: WHITE });
+        touch(to(W - (left ? 1.72 : 1.33) * r, y, { hit: 1, quiet: 0 }, j ? .75 : 0), (a, past) => { p.c = past ? YELLOW : WHITE; p.sx = p.sy = 1 + .5 * a * Math.abs(Math.cos(a * 9)); });
+      }
+    } else if (kind === 'chimes') {
+      const n = count(5);
+      for (let j = 0; j < n; j++) {
+        const y = first + span * j / n, left = j % 2 === 0, len = (2.35 - .7 * j / n) * r, tilt = left ? .32 : -.32, x = left ? W - 3.3 * r + len / 2 : W + .15 * r - len / 2, bx = W - (left ? 2.05 : 1.15) * r, by = y + 1.32 * r - (bx - x) * Math.tan(tilt);
+        const bar = thing(o => prism(o, soft(len, .5 * r, .24 * r), 0, 2.2 * r, .1 * r), { x, y: by, a: tilt, k: 1, c: left ? WHITE : YELLOW });
+        touch(to(bx, y, { hit: 1, quiet: 0 }, j ? .9 : 0), a => { bar.y = by + .45 * r * a * a * Math.abs(Math.sin(a * 16)); bar.a = tilt + .2 * a * a * Math.sin(a * 22); });
+      }
+    } else if (kind === 'seesaw') {
+      const n = count(8), plank = mesh(o => prism(o, soft(3 * r, .36 * r, .17 * r), 0, 2.2 * r, .08 * r)), foot = mesh(o => prism(o, [[0, 0], [.75 * r, 1.25 * r], [-.75 * r, 1.25 * r]], 0, 1.4 * r, .08 * r));
+      for (let j = 0; j < n; j++) {
+        const y = first + span * j / n, s = j % 2 ? -1 : 1, x = W - 1.7 * r, py = y + 1.55 * r, A = .4;
+        /* a point .18 above the middle of the plank, d along it, plus the ball's own radius */
+        const on = (ang, d) => [x + Math.cos(ang) * d + Math.sin(ang) * 1.18 * r, py + Math.sin(ang) * d - Math.cos(ang) * 1.18 * r];
+        const p = thing(plank, { x, y: py, a: -s * A, k: 1, c: WHITE }); thing(foot, { x, y: py + .1 * r });
+        to(...on(-s * A, s * .85 * r), { hit: 1, quiet: 0 }, j ? .8 : 0);
+        const tip = go(2.2, t => on(s * lerp(-A, A, ease(0, .8, t)), s * r * lerp(.85, 1.2, t * t)), { quiet: 1 });
+        moves.push(() => { p.a = s * lerp(-A, A, ease(0, .8, prog(tip))); });
+      }
+    } else if (kind === 'wheels') {
+      const n = count(7.5), R = 1.15 * r, far = R + 1.05 * r, hub = mesh(o => prism(o, oval(.34 * r, .34 * r, 18), 0, 2.45 * r, .07 * r));
+      /* a rim and three spokes, so it reads as a wheel and you can see it turn */
+      const rim = mesh(o => { prism(o, [oval(R, R, 40), oval(.74 * R, .74 * R, 36)], 0, 2.1 * r, .1 * r); for (let i = 0; i < 3; i++) { const q = i * 2.0944, c = Math.cos(q), s = Math.sin(q), w = .11 * r; prism(o, [[s * w, -c * w], [c * .82 * R + s * w, s * .82 * R - c * w], [c * .82 * R - s * w, s * .82 * R + c * w], [-s * w, c * w]], 0, 1.7 * r, .05 * r); } });
+      for (let j = 0; j < n; j++) {
+        const y = first + span * j / n, left = j % 2 === 0, m = left ? 1 : -1, x = left ? W - 3.25 * r : W - .1 * r, cy = y + 2 * r, around = a => [x + m * far * Math.cos(a), cy + far * Math.sin(a)];
+        const w = thing(rim, { x, y: cy, k: 1, c: WHITE }), k = thing(hub, { x, y: cy, k: 1, c: YELLOW });
+        to(...around(-1.13), { hit: 1, quiet: 0 }, j ? .7 : 0);
+        const ride = go(3, t => around(lerp(-1.13, .5, t * (.35 + .65 * t))), { quiet: 1 });
+        moves.push(() => { const q = prog(ride); w.a = k.a = m * 12.6 * q * q; });
+      }
+    } else if (kind === 'spiral') {
+      const turns = clamp(Math.floor((span - 5 * r) / (3.3 * r)), 1, 5), pitch = 3.3 * r, R = 1.27 * r, x = W - 1.68 * r, z = 2.35 * r, top = first + (span - turns * pitch) / 2, N = turns * 30;
+      const at = (q, rad, drop) => [x + rad * Math.cos(q), top + pitch * q / (2 * PI) + r + drop, z + rad * Math.sin(q)];
+      thing(o => {
+        const quad = (a, b, c, d, na, nb) => o.push(...a, ...na, ...b, ...nb, ...c, ...nb, ...a, ...na, ...c, ...nb, ...d, ...na);
+        for (let i = 0; i < N; i++) {
+          const p = i / N * turns * 2 * PI, q = (i + 1) / N * turns * 2 * PI, up = [0, -1, 0], out = a => [Math.cos(a), 0, Math.sin(a)];
+          quad(at(p, .2 * r, 0), at(q, .2 * r, 0), at(q, 1.5 * r, 0), at(p, 1.5 * r, 0), up, up);
+          quad(at(p, 1.5 * r, 0), at(q, 1.5 * r, 0), at(q, 1.5 * r, .42 * r), at(p, 1.5 * r, .42 * r), out(p), out(q));
+        }
+      }, { x: 0, y: 0, k: 1, c: WHITE });
+      thing(o => lathe(o, [[.24 * r, 0], [.24 * r, turns * pitch + 1.2 * r], [.02 * r, turns * pitch + 1.45 * r]], 18, true), { x, y: top + turns * pitch + r, z, k: 1, c: YELLOW });
+      to(x + R, top, { hit: 1, quiet: 0 });
+      go(turns * pitch / r, t => { const q = t * turns * 2 * PI; return [x + R * Math.cos(q), top + pitch * t * turns, z + R * Math.sin(q)]; }, { quiet: 1 });
+    }
+    /* on to the end of the lane, so the ball does not fall behind the page */
+    to(W - 1.6 * r, yB - r);
+    ticks.push({ y0: yA - 6 * r, y1: yB + 6 * r, f: now => moves.forEach(f => f(now)) });
+  };
+
   secs.forEach((e, i) => {
     if (!i) return; const d = dir(i), a = d > 0 ? -2 * r : 3.1 * r, b = d > 0 ? W - 3.1 * r : W + 2 * r, y = q => at(i, q), mx = $('.mach', e), bottom = i + 1 < secs.length ? Y(secs[i + 1]) : root.scrollHeight;
     solid(o => prism(o, [[a, y(a)], [b, y(b)], [b, y(b) + .5 * r], [a, y(a) + .5 * r]], 0, 2.35 * r, .08 * r));
@@ -350,7 +444,7 @@ function layout() {
       const q = mx.getBoundingClientRect(), ox = q.left + (q.width - 26 * r) / 2, oy = q.top + scrollY, flip = d > 0 && wide && mx.dataset.m !== 'end', S = [], n0 = T.length;
       const px = p => { const z = p.slice(); z[0] = ox + (flip ? 26 - p[0] : p[0]) * r; z[1] = oy + p[1] * r; if (p[2] !== undefined) z[2] = p[2] * r; return z; }, now = () => [flip ? 26 - (pos[0] - ox) / r : (pos[0] - ox) / r, (pos[1] - oy) / r];
       const m = {
-        i, flip, S, px, at: (x, y) => px([x, y]), st: (l, z0, z1, bv) => { const f = p => flip ? [26 - p[0], p[1]] : p; prism(S, Array.isArray(l[0][0]) ? l.map(c => c.map(f)) : l.map(f), z0, z1, bv); },
+        i, flip, S, px, el: mx, at: (x, y) => px([x, y]), st: (l, z0, z1, bv) => { const f = p => flip ? [26 - p[0], p[1]] : p; prism(S, Array.isArray(l[0][0]) ? l.map(c => c.map(f)) : l.map(f), z0, z1, bv); },
         shelf: (p, s, t = .45, z = 2.3) => { m.st([p, s, [s[0], s[1] + t], [p[0], p[1] + t]], 0, z, .08); return x => lerp(p[1], s[1], (x - p[0]) / (s[0] - p[0])) - 1.02; },
         part: (f, x, y, o) => { const [u, v] = px([x, y]); return item(mesh(f), { x: u, y: v, ...o }); },
         paint: (f, x, y, c, al = 1) => { const g = f.vao ? f : mesh(o => { const t = []; f(t); if (flip) for (let j = 0; j < t.length; j += 6) t[j] = -t[j]; o.push(...t); }), [u, v] = px([x, y]); return item(g, { x: u, y: v, k: 1, c, al, cast: false, flat: true }); },
@@ -363,7 +457,7 @@ function layout() {
       MACHINES[mx.dataset.m](m); if (S.length) item(mesh(o => { for (let j = 0; j < S.length; j++) o.push(S[j]); }), { x: ox, y: oy });
       $$('[data-at]', mx).forEach(l => { const [u, v] = l.dataset.at.split(',').map(Number); l.style.left = (flip ? 26 - u : u) * r + (q.width - 26 * r) / 2 + 'px'; l.style.top = v * r + 'px'; });
       const kb = i === secs.length - 1 ? END - 4 : oy + q.height; flush(k, kb); k = kb;
-      if (!wide && e.dataset.lane !== undefined) solid(o => prism(o, box(W - 3.05 * r, oy + q.height - r, W - 2.85 * r, bottom - half - 3 * r), 0, 1.5 * r, .05 * r));
+      if (!wide && e.dataset.lane !== undefined) { lane(TOY[e.id], oy + q.height, bottom - half - 3 * r); if (T.length) { flush(k, bottom - half - 3 * r); k = bottom - half - 3 * r; } }
       if (mx.dataset.m === 'lens') { const z = $('.mach', secs[i + 1]).getBoundingClientRect(), h = [z.left + (z.width - 26 * r) / 2 + 3.4 * r, z.top + scrollY + 2.6 * r, .3 * r, 0, 0], kn = z.top + scrollY - .1 * H; go(1, () => h); flush(k, kn); k = kn; }
     } else {
       const ln = $('.lane', e), q = ln.getBoundingClientRect(), y0 = q.top + scrollY, y1 = y0 + q.height;
@@ -373,7 +467,7 @@ function layout() {
         solid(o => { for (let j = 0; j < S.length; j++) o.push(S[j]); }); flush(k, y1); k = y1;
       } else { /* one shelf back to the lane at the right */
         const f = u => y0 + 1.6 * r + u * .11; solid(o => prism(o, [[-2 * r, f(-2 * r)], [W - 3.1 * r, f(W - 3.1 * r)], [W - 3.1 * r, f(W - 3.1 * r) + .45 * r], [-2 * r, f(-2 * r) + .45 * r]], 0, 2.3 * r, .08 * r));
-        fall(.8, 1.7 * r, f(1.7 * r) - r); roll(1.6, u => f(u) - r, W - 2.9 * r); fall(.5, W - 1.6 * r, y1); flush(k, y1); k = y1; solid(o => prism(o, box(W - 3.05 * r, y1 + r, W - 2.85 * r, bottom - half - 3 * r), 0, 1.5 * r, .05 * r));
+        fall(.8, 1.7 * r, f(1.7 * r) - r); roll(1.6, u => f(u) - r, W - 2.9 * r); fall(.5, W - 1.6 * r, y1); flush(k, y1); k = y1; lane(TOY[e.id], y1, bottom - half - 3 * r); if (T.length) { flush(k, bottom - half - 3 * r); k = bottom - half - 3 * r; }
       }
     }
   });
@@ -387,7 +481,7 @@ function size() {
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, aoTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, region.aw, region.ah, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, aoFB); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, aoTex, 0);
 }
 let region, at = 0, spin = 0, hop = 0;
-const where = q => { while (at < steps.length - 1 && q > steps[at].k1) at++; while (at > 0 && q < steps[at].k0) at--; const s = steps[at]; return s.f(clamp((q - s.k0) / (s.k1 - s.k0))); };
+const where = q => { at = Math.min(at, steps.length - 1); while (at < steps.length - 1 && q > steps[at].k1) at++; while (at > 0 && q < steps[at].k0) at--; const s = steps[at]; return s.f(clamp((q - s.k0) / (s.k1 - s.k0))); };
 
 /* ---------- drawing ---------- */
 const sunNow = [.72, .92], sunTo = [.72, .92];
@@ -430,7 +524,7 @@ function frame(now) {
   if (!fine && !REDUCE) sunTo[0] = .8 * Math.cos(K * .0009); let lit = false; [0, 1].forEach(i => { const d = sunTo[i] - sunNow[i]; if (Math.abs(d) > .002) { sunNow[i] += d * (1 - Math.exp(-dt * 5)); lit = true; } });
   if (sound) steps.forEach(s => { if (s.hit && !s.quiet && before < s.k1 && K >= s.k1 && K - before < H) ding(s); if (s.shutter && before < s.k0 && K >= s.k0) tap(); });
   draw(now); const live = glows.some(g => g.v > 0 && Math.abs(g.p[1] - scrollY - H / 2) < H);
-  if (K !== goal || lit || hop || (live && !REDUCE)) wake();
+  if (K !== goal || lit || hop || busy > now || (live && !REDUCE)) wake();
 }
 function wake() { if (!raf && !STILL && !document.hidden) { if (performance.now() - last > 200) last = performance.now(); raf = requestAnimationFrame(frame); } }
 /* move the pointer and you move the sun */

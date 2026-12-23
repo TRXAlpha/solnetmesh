@@ -39,6 +39,7 @@
     <p class="claim">A private assistant, written in Rust, that runs on a 4 GB laptop graphics card.</p>
     <p>Ghost runs a Qwen 3.5 4B model on my own PC. The harness I built around it is Rust, about 18,000 lines: exact math, dates, web search, voice, reminders, and a yes from me before any risky action. While I am away it rewrites its own instructions and keeps a change only if frozen tests say it is better.</p>
     <dl><div><dt>What backs it up</dt><dd>Tools took it from 13 to 23 right answers out of 23, in a third of the time. Web injection attacks that leak data: 23 of 40 before, 0 of 40 now. About 50 tokens a second, up from under 20, after I moved to RustingStrata, a Rust engine written by others. A follow-up in a long chat starts in 0.31 s instead of 7.9 s.</dd></div><div><dt>What it can’t do</dt><dd>Those are my own tests, not an independent benchmark. It runs on Windows only, and the code is private for now.</dd></div></dl>
+    <p class="ps"><b>P.S.</b> Nearly everything I build ends up plugged into Ghost. Nobody asked Ghost.</p>
     <p class="when">Local AI, 2026</p>
     <p class="cap">The gate stays shut until Ghost gets a yes. You can press it.</p>
   </div>
@@ -51,6 +52,7 @@
     <p class="claim">A small walking robot, meant to be Ghost’s body.</p>
     <p>A desk-sized TARS from Interstellar: an ESP32, two servos and a printed body.<!-- placeholder: <span style="display:block;margin-top:12px;padding:30px 12px;border:1px dashed currentColor;text-align:center">Video of it walking goes here</span> --></p>
     <dl><div><dt>What backs it up</dt><dd>It learned a walk in a simulator.</dd></div><div><dt>What it can’t do</dt><dd>The real robot is not finished, so there is no video of it yet.</dd></div></dl>
+    <p class="ps"><b>P.S.</b> Casualties so far: two SG90 servos, both with stripped gears. They are remembered.</p>
     <p class="when">Robot, in progress, 2026</p>
     <p class="cap">In a simulator everything is flat, also the ball. So far, the walk works only in there.</p>
   </div>
@@ -64,6 +66,7 @@
     <p>Spacecraft materials are fire-tested on Earth. IGNIS reads NASA’s own experiments from orbit and checks if the Earth test can be trusted. Not always. Acrylic plastic kept burning in orbit with less oxygen than the Earth limit.</p>
     <dl><div><dt>What backs it up</dt><dd>158 observations from 13 NASA documents and datasets. Each one is traced to its page, figure point or table cell.</dd></div><div><dt>What it can’t do</dt><dd>No answer for Moon or Mars air. Nobody has flown those fire tests yet, so it says “not enough data”.</dd></div></dl>
     <p class="go"><a href="https://ignis-ai.study">Open IGNIS</a><a href="https://youtu.be/V2qWEVosrpI">Watch the 27 s video</a><a href="https://github.com/TRXAlpha/ignis">Code</a></p>
+    <p class="ps"><b>P.S.</b> I set nothing on fire. NASA did that part.</p>
     <p class="when">NASA Space Apps Challenge, 2026</p>
     <p class="cap">The ball is the oxygen level. Below 15.4%, acrylic on Earth goes out. In orbit it still burns at 13.6%.</p>
   </div>
@@ -77,6 +80,7 @@
     <p>Runs next to AdGuard Home or Pi-hole on a Raspberry Pi. It flags a camera that starts calling home on a timer, or a laptop that hides data in DNS lookups. Blocking is opt-in, and every kind of blocking starts as a dry run.</p>
     <dl><div><dt>What backs it up</dt><dd>I replayed the DNS traffic of 83 real infections. The behaviour rules alone flagged 53% of them.</dd></div><div><dt>What it can’t do</dt><dd>It has run on my own network since October and has not caught a real infection. There was none to catch.</dd></div></dl>
     <p class="go"><a href="https://github.com/TRXAlpha/ghostwall">Install it from GitHub</a></p>
+    <p class="ps"><b>P.S.</b> It is very patient. It is still waiting for its first villain.</p>
     <p class="when">Home network security, 2026, beta</p>
     <p class="cap">Every dot is a DNS request. One device calls home on a timer. It gets boxed in, the rest stay online.</p>
   </div>
@@ -90,21 +94,23 @@
     <p>Four of us built it. One map shows heat left over from the Big Bang, one shows galaxies, one shows bent light. A random blob in one map means nothing. The same blob in all three is worth a second look.</p>
     <dl><div><dt>What backs it up</dt><dd>It found the structure we planted, scored it 0.95 for agreement, and ranked it against 100 ordinary universes.</dd></div><div><dt>What it can’t do</dt><dd>All three maps are synthetic, on purpose. It claims no new physics.</dd></div></dl>
     <p class="go"><a href="chronon/">How Chronon works</a><a href="https://github.com/GamerBossX12345/Chronon">Code</a></p>
+    <p class="ps"><b>P.S.</b> We made a fake universe, hid something in it, and were thrilled to find it.</p>
     <p class="when">From Algorithms to Neurons hackathon, 2026</p>
     <p class="cap">Three maps slide until the same clump lines up in all of them. Only then can the ball fall.</p>
   </div>
 </section>
 
 <section class="act flip" id="ftc" data-wall="#9a2a74" style="--wall:#9a2a74" data-lane aria-labelledby="ftc-t">
-  <div class="mach" data-m="ftc"></div>
+  <div class="mach" data-m="ftc"><p class="foot" data-at="11,21.6">3 of 4. The miss is the mechanics’ fault: the flywheel isn’t heavy enough.</p></div>
   <div class="say">
     <h2 id="ftc-t">FTC robots</h2>
     <p class="claim">Robots that drive themselves for the first 30 seconds.</p>
     <p>I write the robot code, in Java. Last season with Hex #19143, now with Helix #17860. This season’s job is a camera that turns to follow AprilTags, the printed markers that tell a robot where it is.</p>
     <dl><div><dt>What backs it up</dt><dd>For the Decode season I wrote the autonomous routines for both alliances, two driver-control programs and the sorter controller.</dd></div></dl>
     <p class="go"><a href="ftc/">Season and code</a><a href="https://github.com/TRXAlpha/helix-17860-biobuzz">Helix 2026-27 code</a></p>
+    <p class="ps"><b>P.S.</b> This page is not my first rolling ball. I built a tilting ball maze for our team’s pit.</p>
     <p class="when">FIRST Tech Challenge, since 2025</p>
-    <p class="cap">Nobody steers this one. It drives up, follows AprilTag 38, aims and shoots.</p>
+    <p class="cap">Nobody steers this one. It drives up, follows AprilTag 38 and fires all four. Usually three go in.</p>
   </div>
 </section>
 
@@ -123,7 +129,7 @@
     <h2 id="more-t">Smaller things</h2>
     <div class="cols">
       <div><h3>AI and data</h3><ul>
-        <li><h4>Ghost Mobile</h4><p>A phone agent that runs fully on the phone. It reads the screen, taps, types and opens apps, with Qwen3-VL-4B on the NPU and no cloud. It works end to end. Its judgment is still the weak part.</p><p class="when">Android, 2026</p></li>
+        <li><h4>Ghost Mobile</h4><p>A phone agent that runs fully on the phone. It reads the screen, taps, types and opens apps, with Qwen3-VL-4B on the NPU and no cloud. It works end to end. It still taps the wrong thing sometimes, with great confidence.</p><p class="when">Android, 2026</p></li>
         <li><h4>Reflective Engine</h4><p>A local model reviews its own answer and changes its context before the next one. There is a paper. There are no benchmarks yet.</p><p class="when">Research preview, 2026. <a href="https://github.com/TRXAlpha/Reflective-Engine">Code</a></p></li>
         <li><h4>Endogenous Affective Metacontrol</h4><p>Does a synthetic “mood” inside a language model change how it reasons? First run: 4 of 8 answers changed, the score did not.</p><p class="when">Research code, 2026. <a href="https://github.com/TRXAlpha/research">Code</a></p></li>
         <li><h4>ersinfer</h4><p>Estimates each car’s battery level from public timing data, with an error band. Not checked against a real car yet.</p><p class="when">Formula 1 data, 2026. <a href="https://github.com/TRXAlpha/ersinfer">Code</a></p></li>
@@ -134,7 +140,7 @@
         <li><h4>BioPotential</h4><p>Reads tiny body signals with no op-amps and no sensor chip. Honestly, it mostly hears the room.</p><p class="when">Arduino, 2025</p></li>
       </ul></div>
       <div><h3>Apps and home network</h3><ul>
-        <li><h4>HealthHub</h4><p>It started because I was annoyed: two apps to check my health, and no dashboard on my PC. So I made one hub for my Oura ring and my Huawei watch.</p><p class="when">Web and Android, 2026</p></li>
+        <li><h4>HealthHub</h4><p>It started because I was annoyed: two apps to check my health, and no dashboard on my PC. So I made one hub for my Oura ring and my Huawei watch. Three more watches are waiting for their turn.</p><p class="when">Web and Android, 2026</p></li>
         <li><h4>ghostlab</h4><p>Knows what is on my network and if it is up.</p><p class="when">Homelab panel. <a href="https://github.com/TRXAlpha/ghostlab">Code</a></p></li>
       </ul></div>
     </div>

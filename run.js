@@ -289,6 +289,58 @@ const MACHINES = {
       lid.x = m.at(cx(bad) + 3.1 * (1 - ease(.55, .95, q)), 0)[0]; lid.on = q > .55; bars.y = m.at(0, 20 - 6.3 * ease(.15, .5, q))[1]; bars.on = q > .15;
     });
   },
+  /* the ball plays the sun. It lands on the solar panels, sets in the sea, and hydrogen comes up. */
+  isles(m) {
+    const dir = m.flip ? -1 : 1, mir = l => l.map(([x, y]) => [x * dir, y]), SEA = 12.5, L0 = 2.6, L1 = 23.4, deep = rgb('#0b3a6b'), pale = rgb('#8fd8f0'), navy = rgb('#1b2f6e');
+    const a = m.shelf([.4, 2.7], [5, 3.8]), fl = m.shelf([14, 20.5], [22.9, 21.5]); m.shelf([3.4, 20.6], [12.8, 20.6]);
+    /* the sea is a long strip that slides behind the wall, so the waves travel */
+    const strip = (amp, len, y0, z) => o => { const top = []; for (let x = L0 - 2.25; x <= L1 + 2.26; x += .25) top.push([x, y0 + amp * Math.sin(x / len * 2 * PI) + amp * .3 * Math.sin(x / len * 4 * PI + 1)]); for (let i = 0; i < top.length - 1; i++) { const p = top[i], q = top[i + 1]; o.push(p[0], 9.4, z, 0, 0, 1, q[0], 9.4, z, 0, 0, 1, q[0], q[1], z, 0, 0, 1, p[0], 9.4, z, 0, 0, 1, q[0], q[1], z, 0, 0, 1, p[0], p[1], z, 0, 0, 1); } };
+    const back = m.paint(strip(.3, 4, -.42, .012), 0, SEA, rgb('#3f8fc4'), 1), sea = m.paint(strip(.24, 3.2, 0, .017), 0, SEA, deep, 1), hide = [[-3, L0], [L1, 29]].map(([p, q]) => m.paint(o => cap(o, box(p, 11, q, 22.1), .022), 0, 0, WHITE)); hide.forEach(h => { h.k = 0; });
+    [back, sea].forEach(w => { w.home = w.x; });
+
+    /* two of the sixteen islands: a float, a mast with a Savonius turbine, a solar panel */
+    const isle = [7.4, 15], P0 = [-.7, -2.7], P1 = [3.2, -1.3], slope = Math.atan2(P1[1] - P0[1], P1[0] - P0[0]);
+    const hull = mesh(o => { prism(o, mir([[-3.4, -.5], [3.4, -.5], [2.7, .75], [-2.7, .75]]), .1, 2.3, .12); prism(o, mir(box(-2.3, -4.9, -2.1, -.4)), .1, .5, .04); prism(o, mir(box(-3.1, -5.1, -1.3, -4.86)), .1, 1, .05); prism(o, mir(box(-3.1, -1, -1.3, -.76)), .1, 1, .05); prism(o, mir([[.1, -2.3], [.35, -2.2], [.35, -.4], [.1, -.4]]), .3, 1.6, .04); prism(o, mir([[2.4, -1.5], [2.65, -1.4], [2.65, -.4], [2.4, -.4]]), .3, 1.6, .04); });
+    const n = [-Math.sin(slope), Math.cos(slope)], along = u => [lerp(P0[0], P1[0], u), lerp(P0[1], P1[1], u)], slab = (u0, u1, d0, d1) => { const p = along(u0), q = along(u1); return mir([[p[0] + n[0] * d0, p[1] + n[1] * d0], [q[0] + n[0] * d0, q[1] + n[1] * d0], [q[0] + n[0] * d1, q[1] + n[1] * d1], [p[0] + n[0] * d1, p[1] + n[1] * d1]]); };
+    const panel = mesh(o => prism(o, slab(0, 1, 0, .42), .1, 2.35, .05)), cells = mesh(o => { for (let i = 0; i <= 6; i++) prism(o, slab(i / 6 * .975, i / 6 * .975 + .025, -.02, .44), .08, 2.4, .01); }), half = mesh(o => prism(o, box(-.5, -1.86, .5, 1.86), .15, .9, .16));
+    const I = isle.map(cx => ({ cx, dip: 0, tip: 0, t: 0, parts: [item(hull, { k: 1 }), item(panel, { k: 1, c: navy }), item(cells, { k: 1, c: pale })], cup: [item(half, { k: 1, c: CORAL }), item(half, { k: 1 })] }));
+    const seat = (i, u) => { const q = I[i], p = along(u), x = p[0] - n[0] * 1.03, y = p[1] - n[1] * 1.03, c = Math.cos(q.tip), s = Math.sin(q.tip); return [q.cx + x * c - y * s, SEA + q.dip + x * s + y * c]; };
+
+    /* the electrolyzer on the sea floor, and one cable from each island */
+    const cable = (o, pts, w = .09) => { for (let i = 0; i < pts.length - 1; i++) { const [p, q] = [pts[i], pts[i + 1]], l = Math.hypot(q[0] - p[0], q[1] - p[1]), x = -(q[1] - p[1]) / l * w, y = (q[0] - p[0]) / l * w; cap(o, [[p[0] + x, p[1] + y], [q[0] + x, q[1] + y], [q[0] - x, q[1] - y], [p[0] - x, p[1] - y]], .026 + i * 1e-4); } };
+    const EX = 8.1, wire = isle.map((cx, i) => Array.from({ length: 25 }, (_, j) => { const t = j / 24, x1 = EX + (i ? 3.1 : -2.2); return [lerp(cx, x1, t * t * (3 - 2 * t)) + (i ? 0 : -.9 * Math.sin(t * PI)), lerp(SEA + .7, 17.1, t) + (i ? 1.1 * Math.sin(t * PI) : 0)]; }));
+    m.paint(o => wire.forEach(w => cable(o, w)), 0, 0, WHITE, .85); const spark = wire.flatMap((w, i) => [0, 1, 2].map(j => Object.assign(m.paint(o => cap(o, oval(.24, .24, 14), .034), 0, 0, YELLOW), { w, i, j })));
+    m.part(o => { prism(o, box(-3.6, 2.7, 3.6, 3.4), 0, 2.2, .12); prism(o, box(-3.6, -.5, 3.6, -.1), 0, .5, .06); prism(o, box(-3.6, -.5, -3.25, 3), 0, 1.6, .06); prism(o, box(3.25, -.5, 3.6, 3), 0, 1.6, .06); }, EX, 17.2, { k: 1 });
+    const plates = [0, 1, 2, 3, 4, 5].map(i => m.part(o => prism(o, box(-.2, 0, .2, 2.5), 0, 1.7, .06), EX - 2.5 + i, 17.3, { k: 1, c: i % 2 ? YELLOW : CORAL }));
+    /* water splits two to one: big pale ones are hydrogen, small blue ones are oxygen */
+    const one = mesh(o => { cap(o, oval(1, 1, 22), .045); }), bub = Array.from({ length: 33 }, (_, i) => { const oxy = i % 3 === 2; return Object.assign(m.paint(one, 0, 0, oxy ? rgb('#4fb2e8') : WHITE, oxy ? .9 : .82), { u: rnd(i * 7.3), px: EX - 2 + (i % 5) + (rnd(i * 3.1) - .5) * .5, z0: oxy ? .19 : .3 + .16 * rnd(i * 5.7), sp: .8 + .5 * rnd(i * 9.1) }); });
+    const wake6 = Array.from({ length: 6 }, (_, i) => m.paint(one, 0, 0, WHITE, .7)), drops = Array.from({ length: 7 }, (_, i) => Object.assign(m.part(o => lathe(o, sphere, 12), 0, 0, { k: 1, c: pale, cast: false }), { vx: (i - 3) * 1.5 + .4, vy: -9 - 5 * rnd(i * 4.4) }));
+
+    const u0 = .3, ride = (i, w) => m.go(w, t => seat(i, lerp(u0, 1.06, t * t * .75 + t * .25)), { free: 1, T: .95 });
+    m.fall(1, 1.7, a(1.7)); m.roll(1.1, a, 5.3); const s0 = seat(0, u0), in0 = m.fall(.8, ...s0), go0 = ride(0, 1.5), e0 = seat(0, 1.06), t1 = seat(1, u0);
+    const over1 = m.go(.8, t => { const p = seat(0, 1.06); return [lerp(p[0], t1[0], t), lerp(p[1], t1[1], t) - 1.5 * 4 * t * (1 - t)]; }, { hit: 1, must: 1, T: Math.sqrt(12 / G) + .12 }), go1 = ride(1, 1.5);
+    const DX = 21, out = m.go(.8, t => { const p = seat(1, 1.06); return [lerp(p[0], DX, t), lerp(p[1], SEA, t) - 1.2 * 4 * t * (1 - t)]; }, { must: 1, T: .62 });
+    const sink = m.go(2.6, t => [DX + .55 * Math.sin(t * 7) * (1 - t) * Math.min(1, t * 4), lerp(SEA, fl(DX), Math.min(1, 1.18 * t - .18 * t * t)), undefined, undefined, lerp(1, .86, Math.min(1, t * 5))], { must: 1, hit: 1, T: 1.9 }); m.roll(1.2, fl, 23.3); m.exit(22.6);
+    const G1 = { p: [...m.at(EX, 18.6), 2.4 * r], c: [.35, .8, 1], v: .01 }; glows.push(G1); let clock = 0, was = 0, power = 0, spin2 = [0, 1.3];
+    m.tick(now => {
+      const dt = REDUCE ? 0 : clamp((now - was) / 1000, 0, .05); was = now; clock += dt;
+      const press = [[in0, go0, over1], [over1, go1, out]].map(([i, g, o]) => ({ near: prog(i), on: prog(g), off: prog(o) }));
+      I.forEach((q, i) => {
+        const { near, on, off } = press[i], held = near >= 1 ? 1 - off : 0, idle = REDUCE ? 0 : 1 - (off < 1 ? near : 0), t = on * 1.5;
+        q.dip = .5 * (1 - Math.exp(-5 * t) * Math.cos(8 * t)) * held + (off > 0 && off < 1 ? -.18 * Math.sin(off * PI) : 0) + idle * .13 * Math.sin(clock * 1.5 + i * 2); q.tip = held * (-.02 + .1 * on) * Math.min(1, t * 4) + idle * .025 * Math.sin(clock * 1.15 + i);
+        const [x, y] = [q.cx, SEA + q.dip]; q.parts.forEach(p => { m.put(p, x, y); p.a = q.tip * dir; });
+        spin2[i] += dt * (1.6 + 7 * held); const w = spin2[i] + K / r * .05, c = Math.cos(q.tip), s = Math.sin(q.tip);
+        q.cup.forEach((p, j) => { const k = Math.cos(w + j * PI), lx = -2.2 + .44 * k, ly = -2.93; m.put(p, x + lx * c - ly * s, y + lx * s + ly * c); p.a = q.tip * dir; p.sx = .25 + .62 * Math.abs(k); p.z = Math.sin(w + j * PI) * .12 * r; });
+      });
+      const lift = Math.max(...press.map(p => p.near >= 1 ? 1 - .75 * p.off : 0)), late = prog(sink) > 0 ? .75 : 0; power += (Math.max(lift, late) - power) * (REDUCE ? 1 : Math.min(1, dt * 3)); G1.v = .25 + 2.6 * power * (1 + .06 * Math.sin(clock * 9));
+      sea.x = sea.home + dir * ((clock * .55) % 3.2 - 1.6) * r; back.x = back.home - dir * ((clock * .4) % 4 - 2) * r;
+      spark.forEach(p => { const u = (clock * .55 + p.j / 3) % 1, k = press[p.i].near >= 1 ? 1 : .0, q = p.w[Math.min(24, Math.floor(u * 24.99))], q2 = p.w[Math.min(24, Math.floor(u * 24.99) + 1)], f = u * 24.99 % 1; p.on = k > 0 || REDUCE; m.put(p, lerp(q[0], q2[0], f), lerp(q[1], q2[1], f)); });
+      bub.forEach((b, i) => { const v = (b.u + clock * .16 * b.sp * (.55 + .45 * power)) % 1, y = lerp(17.2, SEA + .25, v), z = b.z0 * (.7 + .6 * v) * Math.min(1, v * 9) * (v > .97 ? (1 - v) * 33 : 1) * (.55 + .45 * power + (i % 2 ? 0 : .2)); m.put(b, b.px + .3 * Math.sin(v * 9 + b.u * 20) + (b.px - EX) * v * .35, y); b.sx = b.sy = z; b.on = z > .02; });
+      const sp = prog(sink); wake6.forEach((b, i) => { const v = clamp(sp * 2.2 - i * .16, 0, 1), on = v > 0 && v < 1; b.on = on; if (!on) return; const from = lerp(SEA, 18, i / 8); m.put(b, DX + .5 * Math.sin(i * 2.4) + .3 * Math.sin(v * 8 + i), lerp(from + 1, SEA + .2, v)); b.sx = b.sy = .12 + .07 * (i % 3); });
+      const st = sp * 1.9; drops.forEach(d => { const x = DX + d.vx * st, y = SEA - .1 + d.vy * st + 17 * st * st; d.on = st > 0 && y < SEA; m.put(d, x, y); d.sx = d.sy = d.sz = .2; });
+      plates.forEach((p, i) => { p.sz = 1 + .12 * power * Math.sin(clock * 12 + i * 2); });
+    });
+  },
   /* three maps slide until their holes line up. Only then can the ball fall. */
   maps(m) {
     const s = m.shelf([.4, 2.6], [4.4, 3.1]), Y = [6.6, 11.8, 17], home = [2.2, -2.3, 2.3];
@@ -312,9 +364,11 @@ const MACHINES = {
     m.shelf([1, 19.4], [22.2, 19.4], .5); const TAGS = ['0000000000011100011100100110010001101100000001000110001000000000', '0000000001010110001011000101000000111000010101100111001000000000', '0000000001001000011101100011000001011100011111000110101000000000', '0000000001011100011001000000100000011010010010000111101000000000', '0000000001101110010111000010101000100000010010100001011000000000', '0000000001010000000110000110100000101000001111000011011000000000', '0000000000010100010001000001110001010110010110000100111000000000', '0000000000100110011011000011111001101000010110100011111000000000'];
     const wheel = [0, 1].map(() => m.part(o => { prism(o, oval(1.35), .3, 2.3, .16); for (let i = 0; i < 3; i++) { const q = i * 2.0944; prism(o, oval(.2, .2, 10, .8 * Math.cos(q), .8 * Math.sin(q)), 2.3, 2.5, .04); } }, 0, 18)), base = m.part(o => prism(o, soft(8, 1.9, .5), .2, 1.9, .12), 0, 16.6, { k: 1 });
     /* the left side of the launcher is open near the bottom: that is where the hopper feeds it */
-    const gun = m.part(o => { prism(o, box(-1.55, -4.6, -1.15, -1.8), .1, 2.2); prism(o, box(1.15, -4.6, 1.55, .6), .1, 2.2); prism(o, oval(1.75), .1, .7, .1); prism(o, box(-1.55, .5, 1.55, 1), .1, 2.2); }, 0, 14.8), eye = m.part(o => { prism(o, oval(.62), 2.2, 2.7, .1); }, 0, 0, { k: 1, c: INK });
+    /* mirrored machines need a mirrored launcher and hopper */
+    const face = f => o => { const t = []; f(t); if (m.flip) for (let i = 0; i < t.length; i += 6) { t[i] = -t[i]; t[i + 3] = -t[i + 3]; } for (let i = 0; i < t.length; i++) o.push(t[i]); };
+    const gun = m.part(face(o => { prism(o, box(-1.55, -4.6, -1.15, -1.8), .1, 2.2); prism(o, box(1.15, -4.6, 1.55, .6), .1, 2.2); prism(o, oval(1.75), .1, .7, .1); prism(o, box(-1.55, .5, 1.55, 1), .1, 2.2); }), 0, 14.8), eye = m.part(o => { prism(o, oval(.62), 2.2, 2.7, .1); }, 0, 0, { k: 1, c: INK });
     const bar = (o, [ax, ay], [bx, by], z0 = .1, z1 = 2.2, w = .15) => { const l = Math.hypot(bx - ax, by - ay), x = -(by - ay) / l * w, y = (bx - ax) / l * w; prism(o, [[ax + x, ay + y], [bx + x, by + y], [bx - x, by - y], [ax - x, ay - y]], z0, z1, .06); };
-    const hopper = m.part(o => { bar(o, [-1.75, -1], [-3.86, -5.3]); bar(o, [-3.86, -5.3], [-3.45, -5.9]); bar(o, [-3.86, .2], [-5.92, -4.0]); bar(o, [-5.92, -4.0], [-6.05, -4.7]); bar(o, [-3.86, .2], [-2.1, .8]); }, 0, 14.8);
+    const hopper = m.part(face(o => { bar(o, [-1.75, -1], [-3.86, -5.3]); bar(o, [-3.86, -5.3], [-3.45, -5.9]); bar(o, [-3.86, .2], [-5.92, -4.0]); bar(o, [-5.92, -4.0], [-6.05, -4.7]); bar(o, [-3.86, .2], [-2.1, .8]); }), 0, 14.8);
 
     /* the hive: a beam with a cell at each end. It rests on one side or on the other. */
     const px = 15.8, py = 9.6, A0 = -.7, fire = [.3, 1.05, 1.8, 2.55], tipAt = 3.9, tilt = t => A0 + 1.95 * Math.pow(clamp((t - tipAt) / .6), 2);
@@ -432,7 +486,7 @@ function layout() {
     fall(.8, a[0] + 1.4 * r, s1(a[0] + 1.4 * r)); roll(1, s1, a[0] + 9.3 * r); fall(.7, b[0] - 1.6 * r, s2(b[0] - 1.6 * r)); roll(1, s2, b[0] - 9.3 * r); }
 
   /* phones: while you read, the ball waits on a flap. Scroll past, the flap opens, and it drops through a toy to the next flap. */
-  const TOY = { ghost: 'chimes', tars: 'paddles', ignis: 'wheels', ghostwall: 'pegs', chronon: 'paddles', ftc: 'wheels', teams: 'pegs', more: 'chimes', awards: 'paddles' };
+  const TOY = { ghost: 'chimes', tars: 'paddles', ignis: 'wheels', ghostwall: 'pegs', hydro: 'chimes', chronon: 'paddles', ftc: 'wheels', teams: 'pegs', more: 'chimes', awards: 'paddles' };
   const SHUT = -.14, flapAt = t => t <= 0 ? SHUT : t < .16 ? lerp(SHUT, 1.42, (t / .16) * (t / .16)) : t < 1.05 ? 1.42 : lerp(1.42, SHUT, ease(1.05, 1.3, t));
   const toys = (kind, P) => Array.from({ length: Math.max(0, Math.floor((P - 6.1) / 2.35) + 1) }, (_, j) => {
     const y = 3.8 + j * 2.35, left = j % 2 === 1;

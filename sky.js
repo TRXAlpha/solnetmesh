@@ -73,14 +73,16 @@ const FIG = {
       const hem = -.78 + .13 * Math.cos(a * 5); if (h < hem) continue; const x = r * Math.cos(a), z = r * Math.sin(a); if (eye(x, h, z)) continue; return [x + G(.012), h + G(.012), z * .7 + G(.012), tone]; } };
     return build([[8, body(0)], [.5, blob(-.22, .33, .5, .035, 1)], [.5, blob(.22, .33, .5, .035, 1)]]); } },
 
-  /* one platform, five energy islands, one sea */
-  isles: { ext: [1.72, 1.05], puff: .07, a: .26, pitch: .62, spin: .22, make: () => {
-    const hex = (cx, cz, r, y, h, tone) => () => { const k = (R() * 6) | 0, a = k / 6 * TAU, b = (k + 1) / 6 * TAU, t = R(), top = R() < .55, q = top ? Math.sqrt(R()) : 1;
+  /* one electrolyzer, sixteen platforms with a turbine and a panel each, one sea */
+  isles: { ext: [1.5, 1.05], puff: .042, a: .34, pitch: .6, spin: .3, make: () => {
+    const hex = (cx, cz, r, y, h, tone) => () => { const k = (R() * 6) | 0, a = k / 6 * TAU, b = (k + 1) / 6 * TAU, t = R(), top = R() < .5, q = top ? Math.sqrt(R()) : 1;
       return [cx + r * q * (Math.cos(a) * (1 - t) + Math.cos(b) * t), y + (top ? h : U(0, h)), cz + r * q * (Math.sin(a) * (1 - t) + Math.sin(b) * t), tone]; };
-    const p = [[2.4, hex(0, 0, .3, 0, .16, 1)]];
-    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + .35, x = .92 * Math.cos(a), z = .86 * Math.sin(a);
-      p.push([.95, hex(x, z, .16, 0, .07, 2)], [.5, () => { const t = U(0, 9), s = R() < .5 ? 1 : -1; return [x + s * .05 * Math.cos(t * 2), .1 + t * .035, z + s * .05 * Math.sin(t * 2), 2]; }], [.42, seg([x * .34, .03, z * .34], [x * .83, .03, z * .83], .006, 1)]); }
-    p.push([4.2, () => { const x = U(-1.3, 1.3), k = Math.round(U(-7, 7)) / 7, z = k * 1.15 + G(.01); return [x, -.12 + .05 * Math.sin(x * 5 + k * 4) + G(.006), z, 0]; }]);
+    const p = [[2.1, hex(0, 0, .2, 0, .13, 1)], [.55, ball(0, .3, 0, .1, 1)], [.3, seg([0, .13, 0], [0, .24, 0], .008, 1)]];
+    for (let i = 0; i < 16; i++) { const out = i > 5, n = out ? 10 : 6, a = (out ? i - 6 : i) / n * TAU + (out ? .1 : .4), q = out ? 1.08 : .6, x = q * Math.cos(a), z = q * Math.sin(a);
+      p.push([.62, hex(x, z, .115, 0, .05, 2)]);
+      p.push([.62, () => { const t = U(0, 1), s = R() < .5 ? 1 : -1, w = R() * Math.PI, c = t * 2.2 + a; return [x - .035 + s * (.03 * Math.cos(c) + .03 * Math.cos(c + w)), .06 + t * .27, z + s * (.03 * Math.sin(c) + .03 * Math.sin(c + w)), 2]; }]);
+      p.push([.17, seg([x * (out ? .66 : .36), .02, z * (out ? .66 : .36)], [x * .88, .02, z * .88], .004, 1)]); }
+    p.push([5.2, () => { const x = U(-1.45, 1.45), k = Math.round(U(-8, 8)) / 8, z = k * 1.3 + G(.008); return [x, -.1 + .045 * Math.sin(x * 5 + k * 4) + G(.005), z, 0]; }]);
     return build(p); } },
 
   /* three maps of one universe. The same clump sits in all three */

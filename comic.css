@@ -44,6 +44,7 @@ h2.in[data-t]:before,.act:hover h2[data-t]:before{animation:g1 .5s steps(1) 1}h2
 #chronon{--f:"Bungee Inline";--fs:clamp(44px,5.6vw,84px);--h:#ffd9a0;--a:#ff2d8c}#chronon h2{text-transform:uppercase}
 #ftc{--f:"Reggae One";--fs:clamp(48px,5.8vw,86px);--h:#eae7e2;--a:#e9a91f}
 #teams{--h:#d8d0c4;--a:#d8315f}
+#hydro{--f:"Potta One";--fs:clamp(48px,6vw,90px);--h:#e8dcc0;--a:#c8442f}#hydro>.panel:first-of-type{grid-column:1/13;grid-row:1;height:min(80vh,50vw);--dx:0px;--dr:-1deg}#hydro .say{grid-column:1/7;grid-row:2/4;align-self:start;margin-top:-72px}#hydro .in1{grid-column:7/13;grid-row:2;margin-top:-34px}#hydro .in2{grid-column:7/13;grid-row:3;margin-top:4px}
 .claim{position:relative;z-index:4;display:inline-block;font:400 27px/1.08 "Patrick Hand SC","Patrick Hand",cursive;background:var(--h,#e9e5f2);color:#07060b;padding:10px 16px 11px;margin:14px 0 -10px -14px;transform:rotate(-1.4deg);box-shadow:5px 6px 0 #000,-4px -3px 0 var(--a,#c4266e);max-width:calc(100% + 14px)}
 #ignis .claim{background:#ffc48a}#ghostwall .claim{transform:none}
 dl{display:grid;gap:12px;margin-top:12px}dt{color:var(--h,#fff);font-size:1.14em}dd{margin:0}
@@ -56,6 +57,7 @@ dl{display:grid;gap:12px;margin-top:12px}dt{color:var(--h,#fff);font-size:1.14em
 #ignis .txt{background:rgb(8 14 34/.9);border:4px solid #3f74cc;border-radius:255px 18px 225px 16px/16px 225px 18px 255px;box-shadow:0 0 0 7px rgb(24 52 112/.55),7px 10px 0 8px rgb(3 6 16/.7);margin:0 8px}
 #ghostwall .txt{font:400 24px/1.12 VT323,monospace;background:#0a1026;margin:8px;box-shadow:0 -6px #58d6c6,0 6px #58d6c6,-6px 0 #58d6c6,6px 0 #58d6c6,0 12px #04060f,12px 6px #04060f}
 #chronon .txt{background:#0b0428;border:4px solid #ffd9a0;box-shadow:0 0 0 5px #07060b,11px 12px 0 5px #a01a62}
+#hydro .txt{font:500 18.5px/1.55 "Kaisei Tokumin",Georgia,serif;background:#0b1a34;border:3px solid #e8dcc0;box-shadow:inset 0 0 0 6px #0b1a34,inset 0 0 0 7.5px #6f8a94,10px 12px 0 #c23f2c;padding:36px 30px 28px;margin:0 8px}
 #ftc .txt{background:#0b0a0d;border:3px solid #eae7e2;box-shadow:0 0 0 5px #0b0a0d,0 0 0 8px #eae7e2,14px 16px 0 6px #e9a91f;clip-path:none;margin:8px}
 #yes,.filters button,.v-btn button{min-height:46px;padding:9px 18px;background:#07060b;border:3px solid #e9e3d6;cursor:pointer}#yes{font:400 18px/1.2 "Special Elite",monospace;background:#8a74ff;color:#07060b;border-color:#e9e3d6;box-shadow:5px 6px 0 #000}#yes:hover{background:#a896ff}#yes:active{transform:translate(3px,4px);box-shadow:2px 2px 0 #000}
 #yes[aria-pressed=true],.filters [aria-pressed=true]{background:#e9e3d6;color:#07060b}
@@ -98,7 +100,7 @@ dialog{margin:auto;border:4px solid #d9d3e2;padding:0;background:#0b0817;color:i
  .act{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:112px 14px 122px}.panel{height:calc((100vw - 28px)*1.1);max-height:none;min-height:0}.act>.say{order:0}
  .act:not(.list,.awards,.photos,.end) h2{margin:-22px 0 0 4px!important}.claim{margin-left:0;max-width:100%;font-size:24px}
  #teams .in1,#teams .say{align-self:stretch} .in1,.in2{height:auto;margin:22px 0 0!important}.in2{margin-top:10px!important}
- #ghost{--fs:25vw}#tars{--fs:18.5vw}#ignis{--fs:24vw}#ghostwall{--fs:23vw}#chronon{--fs:14.6vw}#ftc{--fs:14vw}#teams h2{font-size:12.4vw}
+ #ghost{--fs:25vw}#tars{--fs:18.5vw}#ignis{--fs:24vw}#ghostwall{--fs:23vw}#chronon{--fs:14.6vw}#ftc{--fs:14vw}#hydro{--fs:12.6vw}#hydro .say{margin-top:0}#hydro .in1{margin-top:22px!important}#hydro>.panel:first-of-type{height:calc((100vw - 28px)*1.1)}#hydro .txt{font-size:18px;padding:30px 22px 24px;margin:0 14px 0 4px}#teams h2{font-size:12.4vw}
  .txt{padding:28px 18px 20px}#ghost .txt{padding:32px 22px 22px;margin-right:12px}#tars .txt{font-size:25px;padding:36px 10px 12px 44px;background-size:auto}#ignis .txt{border-radius:120px 14px 110px 14px/14px 160px 14px 160px;padding:30px 20px 24px}#chronon .txt{margin:0 14px 0 4px}#ftc .txt{margin-right:20px}
  .list{padding-inline:20px}.cols{grid-template-columns:minmax(0,1fr)}.top{align-items:flex-start;flex-direction:column;gap:6px}.rac{align-self:flex-end}#more h2{--fs:19vw}#rac-say{max-width:calc(100vw - 238px);font-size:20px;padding:10px 13px}
  .awards,.photos{padding-inline:20px}.covers{gap:44px}.covers article{width:100%}.cov{max-width:320px;margin-inline:auto}.cov h3{font-size:66px}.awards h2{--fs:12.5vw}#photos h2{--fs:13vw}

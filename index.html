@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Dela+Gothic+One&amp;family=Bungee+Inline&amp;text=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.%3F&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reggae+One&amp;family=Rubik+Wet+Paint&amp;family=Cabin+Sketch:wght@700&amp;family=Jersey+10&amp;family=Limelight&amp;family=Bangers&amp;text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%200123456789.%21%3F&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Sedgwick+Ave+Display&amp;family=Caveat:wght@700&amp;family=Caveat+Brush&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Potta+One&amp;family=Kaisei+Tokumin:wght@500&amp;display=swap">
 <link rel="stylesheet" href="./comic.css"></head><body>
 <a class="skip" href="#ghost">Skip to the work</a><svg id="thread" aria-hidden="true" preserveAspectRatio="none"><path fill="none"/></svg>
 <main id="top">
@@ -101,7 +102,25 @@
   <div class="panel in2" data-u="ghostwall3" role="img" aria-label="83 pixel bugs, 44 of them caught."></div>
 </section>
 
-<div class="brk" data-a="ghostwall" data-b="chronon" data-i="4" aria-hidden="true"></div>
+<div class="brk" data-a="ghostwall" data-b="hydro" data-i="13" aria-hidden="true"></div>
+<section class="act" id="hydro" aria-labelledby="hydro-t">
+  <canvas class="pg" data-p="hydro" aria-hidden="true"></canvas>
+  <div class="panel" data-u="hydro" role="img" aria-label="A woodblock print at night. Sixteen floating islands with solar panels and turbines ride on a patterned sea around one red electrolyzer. A red sun sets behind them."></div>
+  <div class="say">
+    <h2 id="hydro-t" data-t="Hydroislands">Hydroislands</h2>
+    <p class="claim">Sixteen islands. One sea. No batteries.</p>
+    <div class="txt">
+    <p>The story is set in the Black Sea, off the Romanian coast. Solar panels take the sun. Savonius turbines take the wind. All of it runs straight down to one electrolyzer, and that one drinks raw seawater, so nobody has to clean it first. What comes up is hydrogen. Three of us drew the islands. I did the software, the animations and some research.</p>
+    <dl><div><dt>The evidence</dt><dd>The islands are drawn, but the weather is real: sun and wind records from ERA5 and PVGIS, hour by hour. The design won third place at RoSEF 2026.</dd></div><div><dt>The plot hole</dt><dd>For now they float on paper. Two kinds of electrodes want the main role, and the test cell has not held the audition yet.</dd></div></dl>
+    <p class="when">Team project, RoSEF, 2026</p>
+    <p class="cap">Count them if you want. There are sixteen.</p>
+    </div>
+  </div>
+  <div class="panel in1" data-u="hydro2" role="img" aria-label="A Savonius turbine from above. The wind changes direction, the turbine keeps turning the same way."></div>
+  <div class="panel in2" data-u="hydro3" role="img" aria-label="Two electrodes under water. Two bubbles of hydrogen rise for every bubble of oxygen."></div>
+</section>
+
+<div class="brk" data-a="hydro" data-b="chronon" data-i="4" aria-hidden="true"></div>
 <section class="act" id="chronon" aria-labelledby="chronon-t">
   <canvas class="pg" data-p="chronon" aria-hidden="true"></canvas>
   <div class="panel" data-u="chronon" role="img" aria-label="Three round sky maps in blue, pink and orange. They slide together as you scroll and one spot lights up in all three."></div>
@@ -186,7 +205,7 @@
   <canvas class="pg" data-p="awards" aria-hidden="true"></canvas>
   <h2 id="awards-t" data-t="The prizes were nice. The people were the good part.">The prizes were nice. The people were the good part.</h2>
   <div class="covers">
-    <article><div class="cov" style="--k:#e08a4a"><h3>RoSEF</h3><div class="panel" data-u="rosef" role="img" aria-label="Comic cover with a bronze medal and an airmail envelope"></div><p>Third place</p></div><p class="when">2026</p><p>Hydroislands: they float, they catch sun and wind, and they turn seawater into hydrogen. For now they float on paper. Our team of three took third place at the Romanian Science and Engineering Fair. I did the software, the animations and some research. The envelope on the cover is an invitation to an international stage. To be continued.</p></article>
+    <article><div class="cov" style="--k:#e08a4a"><h3>RoSEF</h3><div class="panel" data-u="rosef" role="img" aria-label="Comic cover with a bronze medal and an airmail envelope"></div><p>Third place</p></div><p class="when">2026</p><p>Third place at the Romanian Science and Engineering Fair, for <a href="#hydro">Hydroislands</a>. The envelope on the cover is an invitation to an international stage. To be continued.</p></article>
     <article><div class="cov" style="--k:#3fd0b0"><h3>Cua</h3><div class="panel" data-u="cua" role="img" aria-label="Comic cover with a file stamped busy and two code branches that become one"></div><p>First merge</p></div><p class="when">Open source, 2026. <a href="https://github.com/trycua/cua/pull/8544">Pull request</a></p><p>The villain is ETXTBSY, “Text file busy”: a race condition in the Rust driver of Cua, an open-source project that gives AI agents computers. My patch keeps trying until the file is free. It is merged upstream, my first one there.</p></article>
     <article><div class="cov" style="--k:#d8a51f"><h3>DaVinci</h3><div class="panel" data-u="davinci" role="img" aria-label="Comic cover with a cosmonaut helmet"></div><p>Second prize at nationals</p></div><p class="when">8th grade</p><p>Dumitru Prunariu, the first Romanian to fly in space, talked with me one-on-one. And a jury member, a telecommunications specialist, offered to help me market the project if I make it a business.</p></article>
     <article><div class="cov" style="--k:#e0567f"><h3>3DUTech</h3><div class="panel" data-u="utech" role="img" aria-label="Comic cover with a team sticker on somebody’s back"></div><p>National stage</p></div><p class="when">2026</p><p>I went with my robotics friends and took care of the AI. We had a great time talking with the head of ECDL Romania. The sticker on his back is my work.</p></article>
@@ -225,5 +244,5 @@
     <div class="v-btn"><button type="button" id="v-prev">Previous</button><button type="button" id="v-next">Next</button><button type="button" id="v-close">Close</button></div>
   </div>
 </dialog>
-<script src="./photos.js"></script><script src="./ink.js"></script><script src="./worlds.js"></script><script src="./pages.js"></script><script src="./insets-a.js"></script><script src="./insets-b.js"></script><script src="./panel.js"></script><script src="./main.js"></script>
+<script src="./photos.js"></script><script src="./ink.js"></script><script src="./worlds.js"></script><script src="./isles.js"></script><script src="./pages.js"></script><script src="./insets-a.js"></script><script src="./insets-b.js"></script><script src="./panel.js"></script><script src="./main.js"></script>
 </body></html>

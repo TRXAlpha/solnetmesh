@@ -55,7 +55,7 @@ function loop(ms){requestAnimationFrame(loop);if(window.__stop||document.hidden)
 Object.assign(window,{__p:{render,size,panels,cover,art}});
 (async()=>{size(1);requestAnimationFrame(loop);
  const im=new Image();const maps=new Promise(r=>{im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.drawImage(im,0,0);DATA.maps=g.getImageData(0,0,128,128).data;r()};im.onerror=r});im.src='./maps.png';
- const F=['Anton','Reggae One','Bungee Inline','Dela Gothic One','Permanent Marker','Sedgwick Ave Display','Patrick Hand SC','Patrick Hand','Caveat Brush','Special Elite','VT323'];
+ const F=['Anton','Reggae One','Bungee Inline','Dela Gothic One','Permanent Marker','Sedgwick Ave Display','Patrick Hand SC','Patrick Hand','Caveat Brush','Special Elite','VT323','Potta One'];
  const[a,b]=await Promise.all(['./glyphs.json','./tars2d.json'].map(f=>fetch(f).then(r=>r.json())));DATA.gl=a;DATA.tars=b;size(1);await Promise.all([maps,...F.map(f=>document.fonts.load(`40px "${f}"`,'Ab1').catch(()=>0)),document.fonts.load('700 40px Caveat','Ab1').catch(()=>0)]);size(1);window.__ready=true;
  ALL.forEach((k,i)=>setTimeout(()=>swatch(k),i*30));const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.18});$$('.panel,h2,.txt,.claim').forEach(e=>io.observe(e));addEventListener('resize',()=>size());new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h!==loop.h){loop.h=h;art.forEach(p=>{if(p instanceof Panel){const r=p.el.getBoundingClientRect();if(Math.abs(p.el.clientWidth-p.w)>1||Math.abs(p.el.clientHeight-p.h)>1)p.size();p.top=r.top+scrollY;p.left=r.left}else p.size()});thread();dirty=true}}).observe(document.body)})();
 }

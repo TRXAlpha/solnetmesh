@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chris: local AI, robots and small computers</title>
-<meta name="description" content="Projects, awards and air show photos by Chris. Each project says what backs it up and what it can't do.">
+<meta name="description" content="Chris builds local AI, robots and small computers. Every project comes with its proof and its limits, under a sky from his own air show photos.">
 <meta property="og:title" content="Chris: local AI, robots and small computers">
-<meta property="og:description" content="Seven planes write it in smoke. Each project says what backs it up and what it can't do.">
+<meta property="og:description" content="Seven planes write it in smoke. Every project comes with its proof and its limits.">
 <meta property="og:image" content="https://solnetmesh.top/photos/dsc_0178-edited.jpg">
 <meta property="og:url" content="https://solnetmesh.top/">
 <meta property="og:type" content="website">
@@ -28,9 +28,9 @@
     <p class="plain" aria-hidden="true">Chris</p>
   </div>
   <div class="intro">
-    <h1>Local AI, robots and small computers.</h1>
+    <h1>Home-grown AI, robots and small computers.</h1>
     <div>
-      <p>I’m Chris. Everything I build keeps a record of what it did and why, so you can check it.</p>
+      <p>I’m Chris. What I build keeps a logbook: what it did, and why. You are welcome to read it.</p>
       <form id="write" hidden>
         <label for="write-text">Have the planes write something</label>
         <div><input id="write-text" name="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Hello"><button>Write it</button></div>
@@ -49,9 +49,9 @@
 <section class="act light" id="ghost" style="--p:#325e8b;--a:#325e8b;--z:#2a5480" aria-labelledby="ghost-t">
   <div class="say">
     <h3 id="ghost-t">Ghost</h3>
-    <p class="claim">A private assistant, written in Rust, that runs on a 4 GB laptop graphics card.</p>
-    <p>Ghost runs a Qwen 3.5 4B model on my own PC. The harness I built around it is Rust, about 18,000 lines: exact math, dates, web search, voice, reminders, and a yes from me before any risky action. While I am away it rewrites its own instructions and keeps a change only if frozen tests say it is better.</p>
-    <dl><div><dt>What backs it up</dt><dd>Tools took it from 13 to 23 right answers out of 23, in a third of the time. Web injection attacks that leak data: 23 of 40 before, 0 of 40 now. About 50 tokens a second, up from under 20, after I moved to RustingStrata, a Rust engine written by others. A follow-up in a long chat starts in 0.31 s instead of 7.9 s.</dd></div><div><dt>What it can’t do</dt><dd>Those are my own tests, not an independent benchmark. It runs on Windows only, and the code is private for now.</dd></div></dl>
+    <p class="claim">A private assistant that fits on a laptop with a 4 GB graphics card.</p>
+    <p>The engine is Qwen 3.5 4B. The cockpit around it is mine: about 26,000 lines of Rust for exact math, dates, web search, voice and reminders. Anything risky needs my clearance first. It also writes better instructions for itself, tries them on frozen tests, and then waits on the runway until I approve.</p>
+    <dl><div><dt>Proof</dt><dd>With its tools it went from 13 to 23 correct out of 23, in a third of the time. Web pages that try to steal data got through 23 times in 40. Now it is 0 in 40. It writes about 50 tokens a second, up from under 20, since I moved to RustingStrata, a Rust engine built by others. In a long chat a follow-up starts in 0.31 s. That used to be 7.9 s.</dd></div><div><dt>Limits</dt><dd>I wrote the exam and I marked it, so wait for an outside benchmark. Windows only. The code is still private.</dd></div></dl>
     
     <p class="when">Local AI, 2026</p>
   </div>
@@ -60,72 +60,72 @@
 <section class="act light flip" id="tars" style="--p:#2a5480;--a:#2c547d;--z:#37679a" aria-labelledby="tars-t">
   <div class="say">
     <h3 id="tars-t">Mini TARS</h3>
-    <p class="claim">A small walking robot, meant to be Ghost’s body.</p>
-    <p>A desk-sized TARS from Interstellar: an ESP32, two servos and a printed body.<!-- placeholder: <span style="display:block;margin-top:12px;padding:30px 12px;border:1px dashed currentColor;text-align:center">Video of it walking goes here</span> --></p>
-    <dl><div><dt>What backs it up</dt><dd>It learned a walk in a simulator.</dd></div><div><dt>What it can’t do</dt><dd>The real robot is not finished, so there is no video of it yet.</dd></div></dl>
+    <p class="claim">A pocket-sized walking robot. One day it will carry Ghost around.</p>
+    <p>TARS from Interstellar, shrunk to 14 cm: one ESP32, two servos and a printed body.<!-- placeholder: <span style="display:block;margin-top:12px;padding:30px 12px;border:1px dashed currentColor;text-align:center">Video of it walking goes here</span> --></p>
+    <dl><div><dt>Proof</dt><dd>In the simulator, it walks.</dd></div><div><dt>Limits</dt><dd>On my desk, not yet. The day it does, there will be a video here.</dd></div></dl>
     
     <p class="when">Robot, in progress, 2026</p>
   </div>
-  <div class="show"><div class="fig" data-fig="servo" data-smoke="#ffffff #ffcf5a #ffffff"></div><p class="cap"><span>A hobby servo. TARS walks on two of them.</span></p><button class="src" type="button" data-photo="dsc_0864"><img src="photos/dsc_0864-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
+  <div class="show"><div class="fig" data-fig="servo" data-smoke="#ffffff #ffcf5a #ffffff"></div><p class="cap"><span>One hobby servo. TARS needs two of them to walk.</span></p><button class="src" type="button" data-photo="dsc_0864"><img src="photos/dsc_0864-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
 </section>
 <section class="act dark" id="ignis" style="--p:#37679a;--a:#4a99d3;--z:#72afd4" aria-labelledby="ignis-t">
   <div class="say">
     <h3 id="ignis-t">IGNIS</h3>
-    <p class="claim">An AI that finds where flames stop burning in orbit.</p>
-    <p>Spacecraft materials are fire-tested on Earth. IGNIS reads NASA’s own experiments from orbit and checks if the Earth test can be trusted. Not always. Acrylic plastic kept burning in orbit with less oxygen than the Earth limit.</p>
-    <dl><div><dt>What backs it up</dt><dd>158 observations from 13 NASA documents and datasets. Each one is traced to its page, figure point or table cell.</dd></div><div><dt>What it can’t do</dt><dd>No answer for Moon or Mars air. Nobody has flown those fire tests yet, so it says “not enough data”.</dd></div></dl>
+    <p class="claim">An AI that reads NASA’s fire tests from orbit.</p>
+    <p>Before a material flies, it gets a fire test on the ground. But a flame behaves differently up there. IGNIS compares NASA’s orbit experiments with the ground result and says if you can trust it. For acrylic plastic, you can’t: in orbit it kept burning with less oxygen than the Earth limit.</p>
+    <dl><div><dt>Proof</dt><dd>158 observations out of 13 NASA documents and datasets. Every number points back to its page, figure or table.</dd></div><div><dt>Limits</dt><dd>Ask about the air on the Moon or Mars and it says “not enough data”. Nobody has flown those tests.</dd></div></dl>
     <p class="go"><a href="https://ignis-ai.study">Open IGNIS</a><a href="https://youtu.be/V2qWEVosrpI">Watch the 27 s video</a><a href="https://github.com/TRXAlpha/ignis">Code</a></p>
     <p class="when">NASA Space Apps Challenge, 2026</p>
   </div>
-  <div class="show"><div class="fig" data-fig="ignis" data-smoke="#ffffff #ffb257 #8fd0ff"></div><p class="cap two"><span>Acrylic on Earth: goes out below 15.4% oxygen</span><span>Acrylic in orbit: still burns at 13.6%</span></p><button class="src" type="button" data-photo="dsc_0447"><img src="photos/dsc_0447-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
+  <div class="show"><div class="fig" data-fig="ignis" data-smoke="#ffffff #ffb257 #8fd0ff"></div><p class="cap two"><span>On Earth, acrylic goes out below 15.4% oxygen</span><span>In orbit it still burns at 13.6%</span></p><button class="src" type="button" data-photo="dsc_0447"><img src="photos/dsc_0447-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
 </section>
 <section class="act dark flip" id="ghostwall" style="--p:#72afd4;--a:#86b0d0;--z:#9db1bd" aria-labelledby="ghostwall-t">
   <div class="say">
     <h3 id="ghostwall-t">Ghostwall</h3>
-    <p class="claim">It watches every device at home for the DNS habits of malware.</p>
-    <p>Runs next to AdGuard Home or Pi-hole on a Raspberry Pi. It flags a camera that starts calling home on a timer, or a laptop that hides data in DNS lookups. Blocking is opt-in, and every kind of blocking starts as a dry run.</p>
-    <dl><div><dt>What backs it up</dt><dd>I replayed the DNS traffic of 83 real infections. The behaviour rules alone flagged 53% of them.</dd></div><div><dt>What it can’t do</dt><dd>It has run on my own network since October and has not caught a real infection. There was none to catch.</dd></div></dl>
+    <p class="claim">A quiet watchman for the home network.</p>
+    <p>It sits on a Raspberry Pi beside AdGuard Home or Pi-hole and reads the DNS requests of every device. A camera that phones home on a timer gets a flag. So does a laptop that smuggles data out inside lookups. It blocks only if you opt in, and each kind of blocking begins as a dry run.</p>
+    <dl><div><dt>Proof</dt><dd>I fed it the DNS traffic of 83 real infections. Their habits alone gave away 53%.</dd></div><div><dt>Limits</dt><dd>On patrol in my own network since October. Infections caught: zero. Infections to catch: also zero.</dd></div></dl>
     <p class="go"><a href="https://github.com/TRXAlpha/ghostwall">Install it from GitHub</a></p>
     <p class="when">Home network security, 2026, beta</p>
   </div>
-  <div class="show"><div class="fig" data-fig="wall" data-smoke="#ffffff #d3202f #ffffff"></div><p class="cap"><span>One device misbehaves. It gets cut off, the rest stay online.</span></p><button class="src" type="button" data-photo="dsc_0178"><img src="photos/dsc_0178-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
+  <div class="show"><div class="fig" data-fig="wall" data-smoke="#ffffff #d3202f #ffffff"></div><p class="cap"><span>One device leaves the formation. It gets cut off, the others fly on.</span></p><button class="src" type="button" data-photo="dsc_0178"><img src="photos/dsc_0178-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
 </section>
 <section class="act light" id="chronon" style="--p:#9db1bd;--a:#2f3f57;--z:#2a394f" aria-labelledby="chronon-t">
   <div class="say">
     <h3 id="chronon-t">Chronon</h3>
-    <p class="claim">It finds the signals that agree across three maps of one universe.</p>
-    <p>Four of us built it. One map shows heat left over from the Big Bang, one shows galaxies, one shows bent light. A random blob in one map means nothing. The same blob in all three is worth a second look.</p>
-    <dl><div><dt>What backs it up</dt><dd>It found the structure we planted, scored it 0.95 for agreement, and ranked it against 100 ordinary universes.</dd></div><div><dt>What it can’t do</dt><dd>All three maps are synthetic, on purpose. It claims no new physics.</dd></div></dl>
+    <p class="claim">It looks for one shape that hides in three maps of the sky.</p>
+    <p>Four of us made it at a hackathon. The first map is heat from the Big Bang, the second is galaxies, the third is bent light. Any single map can show a lucky blob. When all three show it in one place, luck becomes a bad excuse.</p>
+    <dl><div><dt>Proof</dt><dd>We hid one structure and it found it: 0.95 for agreement, ranked against 100 ordinary universes.</dd></div><div><dt>Limits</dt><dd>The maps are synthetic by design, so there is no new physics here.</dd></div></dl>
     <p class="go"><a href="chronon/">How Chronon works</a><a href="https://github.com/GamerBossX12345/Chronon">Code</a></p>
     <p class="when">From Algorithms to Neurons hackathon, 2026</p>
   </div>
-  <div class="show"><div class="fig" data-fig="chronon" data-smoke="#dfe8f4 #ffcf5a #dfe8f4"></div><p class="cap"><span>The same clump, in the same place, in all three maps.</span></p><button class="src" type="button" data-photo="dsc_0863"><img src="photos/dsc_0863-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
+  <div class="show"><div class="fig" data-fig="chronon" data-smoke="#dfe8f4 #ffcf5a #dfe8f4"></div><p class="cap"><span>Three maps, one clump, one place.</span></p><button class="src" type="button" data-photo="dsc_0863"><img src="photos/dsc_0863-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
 </section>
 <section class="act light flip" id="ftc" style="--p:#2a394f;--a:#131f36;--z:#101a2e" aria-labelledby="ftc-t">
   <div class="say">
     <h3 id="ftc-t">FTC robots</h3>
-    <p class="claim">Robots that drive themselves for the first 30 seconds.</p>
-    <p>I write the robot code, in Java. Last season with Hex #19143, now with Helix #17860. This season’s job is a camera that turns to follow AprilTags, the printed markers that tell a robot where it is.</p>
-    <dl><div><dt>What backs it up</dt><dd>For the Decode season I wrote the autonomous routines for both alliances, two driver-control programs and the sorter controller.</dd></div></dl>
+    <p class="claim">Robots that get no pilot for the first 30 seconds.</p>
+    <p>I write their code, in Java: Hex #19143 last season, Helix #17860 now. This year’s camera turns to follow AprilTags, the printed markers that tell a robot where to look.</p>
+    <dl><div><dt>Proof</dt><dd>For Decode: the autonomous routines for both alliances, two driver-control programs and the sorter controller.</dd></div></dl>
     <p class="go"><a href="ftc/">Season and code</a><a href="https://github.com/TRXAlpha/helix-17860-biobuzz">Helix 2026-27 code</a></p>
     <p class="when">FIRST Tech Challenge, since 2025</p>
   </div>
-  <div class="show"><div class="fig" data-fig="tag" data-smoke="#ffffff #ffffff #ffffff"></div><p class="cap"><span>AprilTag 38, one of the tags the camera follows this season.</span></p><button class="src" type="button" data-photo="dsc_0275"><img src="photos/dsc_0275-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
+  <div class="show"><div class="fig" data-fig="tag" data-smoke="#ffffff #ffffff #ffffff"></div><p class="cap"><span>This is AprilTag 38. The camera follows it this season.</span></p><button class="src" type="button" data-photo="dsc_0275"><img src="photos/dsc_0275-thumb.jpg" alt="" width="72" height="48" loading="lazy"><span>This sky is from<br>my photo</span></button></div>
 </section>
 
 <section class="teams light" style="--p:#101a2e" aria-labelledby="teams-t">
   <h2 id="teams-t">Robotics teams</h2>
   <dl>
-    <div class="lead"><dt>Cluster Robotics</dt><dd>FRC team 12613. I am a founder.</dd></div>
-    <div><dt>Helix</dt><dd>FTC team #17860. Robot code, this season.</dd></div>
-    <div><dt>Hex</dt><dd>FTC team #19143. Robot code, last season.</dd></div>
+    <div class="lead"><dt>Cluster Robotics</dt><dd>FRC team 12613. I am one of the founders.</dd></div>
+    <div><dt>Helix</dt><dd>FTC team #17860. I write the robot code this season.</dd></div>
+    <div><dt>Hex</dt><dd>FTC team #19143. I wrote the robot code last season.</dd></div>
   </dl>
 </section>
 
 <section class="more light" style="--p:#101a2e" aria-labelledby="more-t">
   <div class="fig" data-fig="clear"></div>
   <h2 id="more-t">Smaller things</h2>
-  <h3 class="group">AI and data</h3><ul><li><h4>Ghost Mobile</h4><p>A phone agent that runs fully on the phone. It reads the screen, taps, types and opens apps, with Qwen3-VL-4B on the NPU and no cloud. It works end to end. Its judgment is still the weak part.</p><p class="when">Android, 2026</p></li><li><h4>Reflective Engine</h4><p>A local model reviews its own answer and changes its context before the next one. There is a paper. There are no benchmarks yet.</p><p class="when">Research preview, 2026. <a href="https://github.com/TRXAlpha/Reflective-Engine">Code</a></p></li><li><h4>Endogenous Affective Metacontrol</h4><p>Does a synthetic “mood” inside a language model change how it reasons? First run: 4 of 8 answers changed, the score did not.</p><p class="when">Research code, 2026. <a href="https://github.com/TRXAlpha/research">Code</a></p></li><li><h4>ersinfer</h4><p>Estimates each car’s battery level from public timing data, with an error band. Not checked against a real car yet.</p><p class="when">Formula 1 data, 2026. <a href="https://github.com/TRXAlpha/ersinfer">Code</a></p></li></ul><h3 class="group">Hardware</h3><ul><li><h4>PocketGhostOS</h4><p>A credit-card computer for my bag, with a tiny screen and three modes: Observe, Contain, Setup.</p><p class="when">ESP32 firmware, 2026</p></li><li><h4>R2-D2 Ghost node</h4><p>A printed astromech, so the assistant has a body. ESP32-CAM now, Raspberry Pi later.</p><p class="when">3D print and servos, 2026</p></li><li><h4>BioPotential</h4><p>Reads tiny body signals with no op-amps and no sensor chip. Honestly, it mostly hears the room.</p><p class="when">Arduino, 2025</p></li></ul><h3 class="group">Apps and home network</h3><ul><li><h4>HealthHub</h4><p>It started because I was annoyed: two apps to check my health, and no dashboard on my PC. So I made one hub for my Oura ring and my Huawei watch.</p><p class="when">Web and Android, 2026</p></li><li><h4>ghostlab</h4><p>Knows what is on my network and if it is up.</p><p class="when">Homelab panel. <a href="https://github.com/TRXAlpha/ghostlab">Code</a></p></li></ul>
+  <h3 class="group">AI and data</h3><ul><li><h4>Ghost Mobile</h4><p>An agent that lives entirely on my phone, with Qwen3-VL-4B on the NPU. It looks at the screen, opens apps, taps and types, and nothing goes to a cloud. It can take a task all the way. Its judgment is the weak part.</p><p class="when">Android, 2026</p></li><li><h4>Reflective Engine</h4><p>A local model marks its own answer, then adjusts its context for the next one. The paper exists. The benchmarks do not, yet.</p><p class="when">Research preview, 2026. <a href="https://github.com/TRXAlpha/Reflective-Engine">Code</a></p></li><li><h4>Endogenous Affective Metacontrol</h4><p>Can a synthetic “mood” inside a language model change how it reasons? In the first run it changed 4 answers out of 8 and left the score where it was.</p><p class="when">Research code, 2026. <a href="https://github.com/TRXAlpha/research">Code</a></p></li><li><h4>ersinfer</h4><p>Works out how full each car’s battery is from public timing data, and gives an error band. No real car has confirmed it yet.</p><p class="when">Formula 1 data, 2026. <a href="https://github.com/TRXAlpha/ersinfer">Code</a></p></li></ul><h3 class="group">Hardware</h3><ul><li><h4>PocketGhostOS</h4><p>An ESP32, a small OLED and some buttons. Three modes: Observe, Contain, Setup.</p><p class="when">ESP32 firmware, 2026</p></li><li><h4>BioPotential</h4><p>Tries to pick up tiny body signals without op-amps or a sensor chip. Mostly it picks up the room.</p><p class="when">Arduino, 2025</p></li></ul><h3 class="group">Apps and home network</h3><ul><li><h4>HealthHub</h4><p>One place for my Oura ring and my Huawei watch. I was tired of two apps, and neither came with a dashboard for my PC.</p><p class="when">Web and Android, 2026</p></li><li><h4>ghostlab</h4><p>A panel that knows what runs on my network, and what has stopped.</p><p class="when">Homelab panel. <a href="https://github.com/TRXAlpha/ghostlab">Code</a></p></li></ul>
 </section>
 
 <section class="awards light" id="awards" aria-labelledby="awards-t">
@@ -135,17 +135,17 @@
     <article>
       <h3>DaVinci, second prize at nationals</h3>
       <p class="when">8th grade</p>
-      <p>I got to talk one-on-one with Dumitru Prunariu, the first Romanian to fly in space. A jury member, a telecommunications specialist, offered to help me with the marketing if I ever turn the project into a business.</p>
+      <p>I had a one-on-one talk with Dumitru Prunariu, the first Romanian to fly in space. A telecommunications specialist from the jury offered to help with the marketing if the project ever becomes a business.</p>
     </article>
     <article>
       <h3>3DUTech, national stage</h3>
       <p class="when">2026</p>
-      <p>I went with friends from robotics and was responsible for the AI. We had a great time talking with the head of ECDL Romania. I also tagged him on the back with our team sticker.</p>
+      <p>Friends from robotics, with me on the AI. We had a great time with the head of ECDL Romania, and I left our team sticker on his back.</p>
     </article>
     <article>
       <h3>Hackathons</h3>
       <p class="when">2026</p>
-      <p><a href="#ignis">IGNIS</a> for the NASA Space Apps Challenge. <a href="#chronon">Chronon</a> for From Algorithms to Neurons.</p>
+      <p><a href="#ignis">IGNIS</a> took off at the NASA Space Apps Challenge, <a href="#chronon">Chronon</a> at From Algorithms to Neurons.</p>
     </article>
   </div>
 </section>
@@ -153,7 +153,7 @@
 <section class="photos light" id="photos" aria-labelledby="photos-t">
   <div class="fig" data-fig="clear"></div>
   <div class="ph-head"><h2 id="photos-t">The sky on this page is real</h2>
-  <p>Its colours come from my photos of the Bucharest International Air Show 2026, in order: noon blue, evening gold, dusk, night. The 49 photos below also include one very loud concert. Shot on a Nikon D5100 and a Sony RX100 III.</p></div>
+  <p>I took it from my own photos of the Bucharest International Air Show 2026: noon blue first, then evening gold, dusk and night. There are 49 photos below, and one very loud concert got in too. Shot on a Nikon D5100 and a Sony RX100 III.</p></div>
   <div class="filters" role="group" aria-label="Filter photos"></div>
   <div class="wall" id="wall"></div>
 </section>
@@ -161,8 +161,8 @@
 <section class="end light" id="contact" aria-labelledby="contact-t">
   <div class="fig" data-fig="fire" data-add="1" data-smoke="#ffc66b #ff6a5e #fff0d0"></div>
   <div class="bye">
-    <h2 id="contact-t">Building something odd?</h2>
-    <p>I like tools that run on your own machine, robots, and people who show their data.</p>
+    <h2 id="contact-t">Something strange in your hangar?</h2>
+    <p>I like robots, tools that run on your own machine, and people who show their numbers.</p>
     <p class="go"><a href="mailto:chris@solnetmesh.top">Email me</a><a href="https://github.com/TRXAlpha">Find me on GitHub</a><a href="#top">Watch the planes again</a></p>
   </div>
 </section>

@@ -1,0 +1,107 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{overflow-x:clip;background:#07060b;scroll-behavior:smooth}
+body{position:relative;color:#e9e5f2;font:400 20px/1.36 "Patrick Hand","Segoe UI",sans-serif;overflow-x:clip}
+#thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1}#thread path{stroke:#b9b2dc;stroke-width:1.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;left:12px;top:-60px;z-index:9;background:#fff;color:#000;padding:10px 14px}.skip:focus{top:12px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:3px;text-decoration-color:var(--a,#c4266e)}a:hover{background:var(--a,#c4266e);color:#07060b;text-decoration-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button{font:400 20px/1.2 "Patrick Hand",sans-serif;color:inherit}
+/* cover */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+nav{position:absolute;z-index:6;top:0;left:0;right:0;padding:12px clamp(18px,4.5vw,64px);display:flex;gap:10px;font-size:20px}nav a{text-decoration:none;padding:7px 13px;background:#07060b;border:2px solid #e9e5f2;transform:rotate(-1.5deg)}nav a:nth-child(even){transform:rotate(1.2deg)}
+.intro{position:absolute;z-index:6;left:clamp(20px,4.5vw,64px);bottom:clamp(112px,20vh,172px);max-width:min(450px,calc(100% - 40px));display:grid;gap:6px;font-size:21px}.intro .tag{font:400 33px/1.05 "Patrick Hand SC","Patrick Hand",cursive;background:#e9e5f2;color:#07060b;padding:8px 14px 10px;transform:rotate(-1.2deg);box-shadow:5px 6px 0 #c4266e;margin-bottom:8px;width:fit-content}.hint{color:#ff8fb6}
+/* a double page */
+.act{position:relative;padding:clamp(150px,13vw,210px) clamp(20px,3vw,48px) clamp(160px,14vw,220px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 24px;align-items:center;justify-content:center}
+@media(min-width:1500px){.act{padding-inline:calc((100vw - 1420px)/2)}}
+.pg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.brk{position:relative;height:0;z-index:5;pointer-events:none}.brk canvas{position:absolute;left:0;top:0}
+.panel{position:relative;z-index:2;grid-column:1/8;height:min(90vh,58vw);min-height:560px;max-height:860px}
+.panel canvas{position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);pointer-events:none}
+.say{position:relative;z-index:3;grid-column:8/13}
+.in1,.in2{height:auto;min-height:0;aspect-ratio:1000/560;z-index:3}.in1{grid-column:1/7}.in2{grid-column:7/13}
+/* flip every second page */
+#tars>.panel:not(.in1,.in2),#ghostwall>.panel:not(.in1,.in2),#ftc>.panel:not(.in1,.in2){grid-column:6/13;grid-row:1}#tars>.say,#ghostwall>.say,#ftc>.say{grid-column:1/6;grid-row:1}
+#ghost .in1,#ignis .in2,#chronon .in1,#ftc .in2{margin-top:-46px;margin-bottom:20px}#tars .in2,#ghostwall .in1{margin-top:-30px;margin-bottom:14px}#ghost .in2,#chronon .in2,#tars .in1{margin-top:6px}
+#ftc .in1{grid-column:1/6}#ftc .in2{grid-column:6/13}
+#teams>.panel:first-of-type{grid-row:1/3}#teams .say{align-self:end}#teams .in1{grid-column:8/13;grid-row:2;align-self:start}
+/* panels slam in */
+.panel{transform:translate(var(--dx,-46px),34px) rotate(var(--dr,-2.4deg)) scale(.95);transition:transform .42s steps(5)}.panel.in{transform:rotate(var(--rr,0deg))}
+.in1{--dx:-60px;--rr:-1.1deg;transition-delay:.05s}.in2{--dx:70px;--dr:3deg;--rr:.9deg;transition-delay:.16s}#tars .panel,#ghostwall .panel,#ftc .panel{--dx:50px;--dr:2.4deg}#ftc .in1,#ghostwall .in1{--rr:1deg}.cov .panel,.end .panel{transform:none!important}
+h2{position:relative;z-index:4;font:400 var(--fs,88px)/.95 var(--f,Anton),Impact,sans-serif;text-wrap:balance;-webkit-text-stroke:14px #07060b;paint-order:stroke fill;color:var(--h,#e9e5f2)}
+/* the title slips out of register, then snaps */
+h2[data-t]:before,h2[data-t]:after{content:attr(data-t)/"";position:absolute;left:0;top:0;width:100%;pointer-events:none;-webkit-text-stroke:0;opacity:0}h2[data-t]:before{color:#12b5d6}h2[data-t]:after{color:#e01a7f}
+h2.in[data-t]:before,.act:hover h2[data-t]:before{animation:g1 .5s steps(1) 1}h2.in[data-t]:after,.act:hover h2[data-t]:after{animation:g2 .5s steps(1) 1}
+@keyframes g1{0%{opacity:.95;clip-path:inset(8% 0 62% 0);transform:translate(-16px,2px)}25%{clip-path:inset(52% 0 18% 0);transform:translate(12px,-2px)}50%{clip-path:inset(28% 0 48% 0);transform:translate(-9px)}75%{clip-path:inset(70% 0 8% 0);transform:translate(6px)}100%{opacity:0}}
+@keyframes g2{0%{opacity:.95;clip-path:inset(58% 0 12% 0);transform:translate(15px,-2px)}25%{clip-path:inset(14% 0 60% 0);transform:translate(-12px,2px)}50%{clip-path:inset(66% 0 14% 0);transform:translate(8px)}75%{clip-path:inset(24% 0 52% 0);transform:translate(-6px)}100%{opacity:0}}
+#ghost h2,#ignis h2,#chronon h2{margin-left:-110px}#teams h2{margin-left:-80px}#tars h2{margin-right:-70px;font-weight:700}#ghostwall h2{margin-right:-90px;line-height:.8}#ftc h2{margin-right:-70px}
+#ghost{--f:Limelight;--fs:clamp(60px,9vw,132px);--h:#e9e3d6;--a:#8a74ff}
+#tars{--f:"Cabin Sketch";--fs:clamp(54px,7vw,104px);--h:#e6d3ae;--a:#d0603f}
+#ignis{--f:"Rubik Wet Paint";--fs:clamp(64px,8.8vw,130px);--h:#ff8a3a;--a:#ff8a3a}
+#ghostwall{--f:"Jersey 10";--fs:clamp(70px,9vw,132px);--h:#58d6c6;--a:#2fb5a4}
+#chronon{--f:"Bungee Inline";--fs:clamp(44px,5.6vw,84px);--h:#ffd9a0;--a:#ff2d8c}#chronon h2{text-transform:uppercase}
+#ftc{--f:"Reggae One";--fs:clamp(48px,5.8vw,86px);--h:#eae7e2;--a:#e9a91f}
+#teams{--h:#d8d0c4;--a:#d8315f}
+.claim{position:relative;z-index:4;display:inline-block;font:400 27px/1.08 "Patrick Hand SC","Patrick Hand",cursive;background:var(--h,#e9e5f2);color:#07060b;padding:10px 16px 11px;margin:14px 0 -10px -14px;transform:rotate(-1.4deg);box-shadow:5px 6px 0 #000,-4px -3px 0 var(--a,#c4266e);max-width:calc(100% + 14px)}
+#ignis .claim{background:#ffc48a}#ghostwall .claim{transform:none}
+dl{display:grid;gap:12px;margin-top:12px}dt{color:var(--h,#fff);font-size:1.14em}dd{margin:0}
+.when{margin-top:8px;font-size:.88em;opacity:.78}.cap{margin-top:12px;color:var(--h,#fff)}
+.go{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px}.go a{padding:7px 2px}
+/* the text sheet of each universe */
+.txt{position:relative;padding:30px 24px 22px}
+#ghost .txt{background:#0c0b0f;border:3px solid #e9e3d6;outline:1px solid #e9e3d6;outline-offset:-11px;box-shadow:9px 10px 0 #000,13px 14px 0 #8a74ff;font:400 17px/1.42 "Special Elite",monospace;padding:36px 28px 26px;transform:rotate(.5deg)}
+#tars .txt{font:700 26px/31px Caveat,cursive;color:#ecdcbc;padding:38px 14px 14px 54px;background:linear-gradient(90deg,transparent 39px,#a8452c 39px,#a8452c 41px,transparent 41px),repeating-linear-gradient(transparent 0 29px,#4a3420 29px 31px),#1d140d;clip-path:polygon(0 0,100% 6px,99.2% 24%,100% 51%,99% 77%,100% calc(100% - 4px),72% 100%,38% calc(100% - 7px),0 100%,.8% 62%,0 34%)}#tars .txt dl,#tars .txt .cap,#tars .txt .when{margin-top:0}
+#ignis .txt{background:rgb(8 14 34/.9);border:4px solid #3f74cc;border-radius:255px 18px 225px 16px/16px 225px 18px 255px;box-shadow:0 0 0 7px rgb(24 52 112/.55),7px 10px 0 8px rgb(3 6 16/.7);margin:0 8px}
+#ghostwall .txt{font:400 24px/1.12 VT323,monospace;background:#0a1026;margin:8px;box-shadow:0 -6px #58d6c6,0 6px #58d6c6,-6px 0 #58d6c6,6px 0 #58d6c6,0 12px #04060f,12px 6px #04060f}
+#chronon .txt{background:#0b0428;border:4px solid #ffd9a0;box-shadow:0 0 0 5px #07060b,11px 12px 0 5px #a01a62}
+#ftc .txt{background:#0b0a0d;border:3px solid #eae7e2;box-shadow:0 0 0 5px #0b0a0d,0 0 0 8px #eae7e2,14px 16px 0 6px #e9a91f;clip-path:none;margin:8px}
+#yes,.filters button,.v-btn button{min-height:46px;padding:9px 18px;background:#07060b;border:3px solid #e9e3d6;cursor:pointer}#yes{font:400 18px/1.2 "Special Elite",monospace;background:#8a74ff;color:#07060b;border-color:#e9e3d6;box-shadow:5px 6px 0 #000}#yes:hover{background:#a896ff}#yes:active{transform:translate(3px,4px);box-shadow:2px 2px 0 #000}
+#yes[aria-pressed=true],.filters [aria-pressed=true]{background:#e9e3d6;color:#07060b}
+/* ransom note, flyers */
+#teams h2{-webkit-text-stroke:0;line-height:1.12;font-size:clamp(40px,5vw,76px)}#teams h2 span{white-space:nowrap}#teams i{display:inline-block;font-style:normal;padding:.02em .13em;margin:0 -.01em;box-shadow:3px 4px 0 #000}
+#teams i:nth-child(3n+1){background:#d8d0c4;color:#0d080c;transform:rotate(-4deg);font-family:Anton}#teams i:nth-child(3n+2){background:#a3163c;color:#e9e5dc;transform:rotate(3deg) translateY(-.06em);font-family:"Reggae One"}#teams i:nth-child(3n){background:#c9921f;color:#0d080c;transform:rotate(-1.5deg) translateY(.05em);font-family:"Dela Gothic One";font-size:.82em}#teams i:nth-child(5n){background:#0d080c;color:#d8d0c4;outline:2px solid #d8d0c4}
+#teams .txt{padding:18px 0 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;font:400 17px/1.35 "Special Elite",monospace}.pair>div{background:#c9c0b2;color:#170d12;padding:18px 18px 20px;clip-path:polygon(0 5px,9% 0,24% 6px,41% 1px,63% 7px,82% 0,100% 4px,99% 31%,100% 66%,98.500% 100%,77% 97.500%,52% 100%,29% 97%,12% 100%,0 98%,1.500% 60%,0 28%);transform:rotate(-1.4deg)}.pair>div+div{transform:rotate(1.6deg) translateY(8px);background:#b9b0c4}
+h3{font:400 27px/1.1 "Patrick Hand SC","Patrick Hand",cursive}.pair h3{font:400 30px/1 "Permanent Marker",cursive;margin-bottom:6px}
+/* sticker wall */
+.list,.awards,.photos{display:block}
+.list .say{max-width:1404px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}#more h2{--f:"Sedgwick Ave Display";--fs:clamp(56px,8.6vw,126px);--h:#ff6f9f;transform:rotate(-3deg)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:26px}.cols h3{font:400 38px/1 "Sedgwick Ave Display",cursive;color:#9fd8e6}
+.cols ul{list-style:none;padding:0;display:grid;gap:30px;margin-top:18px}.cols li>p{background:rgb(10 7 22/.88);padding:4px 14px}.cols li>p:nth-of-type(1){padding-top:14px}.cols li>p.when{margin:0;padding-bottom:10px;opacity:1;color:#b9b2d2}
+.stk{position:relative;z-index:1;width:fit-content;max-width:100%;min-width:230px;background:var(--c);border-radius:12px;padding:0 0 9px;transform:rotate(var(--r));box-shadow:4px 5px 0 #040209;margin-bottom:-4px;text-align:center;transition:transform .2s steps(3)}li:hover .stk{transform:rotate(calc(var(--r)*-1.4)) scale(1.05)}
+.stk span{display:block;color:#f1ecf6;font:400 17px/1 "Patrick Hand",sans-serif;padding:7px 12px 6px}.stk h4{background:#d9d3e2;color:#120d22;font:400 28px/1.05 "Permanent Marker",cursive;padding:9px 16px 11px}
+/* raccoon */
+.rac{position:relative;flex:none}#rac{width:176px;height:192px;padding:0;border:0;background:none;cursor:pointer}#rac svg{display:block;width:100%;height:100%;overflow:visible}
+.hd{transform:translateY(-2px);transition:transform .25s steps(3)}.lid{transform:rotate(-5deg);transform-origin:30px 120px;transition:transform .25s steps(3)}.face{opacity:.12;transition:opacity .2s steps(2)}.eyes circle{fill:#ffd87a}.eyes .pu{fill:#07060f}
+.rac.on .hd{transform:translateY(-46px)}.rac.on .lid{transform:translate(8px,-84px) rotate(-17deg)}.rac.on .face{opacity:1}
+#rac-say{position:absolute;right:calc(100% + 14px);top:18px;width:max-content;max-width:min(270px,48vw);background:#e9e5f2;color:#0a0716;font:400 24px/1.1 "Patrick Hand SC",cursive;padding:11px 16px;border-radius:22px;border:3px solid #040209;box-shadow:4px 5px 0 #c4266e;opacity:0;transform:scale(.7);transform-origin:100% 40%;transition:.2s steps(3);pointer-events:none}
+#rac-say:after{content:"";position:absolute;right:-20px;top:22px;border:10px solid transparent;border-left:20px solid #e9e5f2;border-right:0}.rac.on #rac-say{opacity:1;transform:none}
+/* covers */
+.awards h2{position:relative;z-index:3;--f:Bangers;--fs:clamp(44px,5.8vw,84px);--h:#e9e5f2;max-width:17em;line-height:1}
+.covers{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:34px}
+.cov{position:relative;background:#0a0814;border:5px solid #d9d3e2;outline:4px solid #07060b;box-shadow:11px 13px 0 4px #000,16px 18px 0 4px var(--k);margin-bottom:34px;transition:transform .25s steps(3)}.covers article:nth-child(1) .cov{transform:rotate(-1.8deg)}.covers article:nth-child(2) .cov{transform:rotate(1.3deg) translateY(12px)}.covers article:nth-child(3) .cov{transform:rotate(-.6deg)}.covers article:hover .cov{transform:rotate(0) translateY(-10px)}
+.cov h3{position:absolute;z-index:3;left:0;right:0;top:8px;text-align:center;font:400 clamp(44px,5.4vw,82px)/1 Bangers,Impact;color:var(--k);-webkit-text-stroke:9px #07060b;paint-order:stroke fill}
+.cov .panel{height:auto;min-height:0;max-height:none;aspect-ratio:3/4;overflow:hidden}.cov>p{position:absolute;z-index:3;right:-14px;bottom:16px;background:var(--k);color:#07060b;font:400 25px/1.1 "Patrick Hand SC",cursive;padding:8px 14px;transform:rotate(-3deg);box-shadow:4px 5px 0 #000}
+/* photos */
+.photos>*{position:relative;z-index:3}.photos>.pg{position:absolute;z-index:0}#photos h2{--f:Bangers;--fs:clamp(48px,6.4vw,96px)}#photos .claim{margin-bottom:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.wall{display:flex;flex-wrap:wrap;gap:12px}.wall button{flex:calc(var(--r)*var(--k)) 1 calc(var(--r)*var(--k)*170px);padding:0;border:5px solid #d9d3e2;outline:3px solid #07060b;background:#17132b;cursor:pointer;overflow:hidden;max-height:420px;transition:transform .2s steps(3)}.wall button:nth-child(5n+2){transform:rotate(-.6deg)}.wall button:nth-child(7n+3){transform:rotate(.7deg)}.wall img{display:block;width:100%;height:100%;object-fit:cover}.wall button:hover{border-color:#ff6f9f;transform:scale(1.02);z-index:2}
+/* the last page */
+.end{min-height:100vh;padding-bottom:60px;overflow:clip}.end>.panel{grid-area:auto!important;position:absolute;inset:0;height:auto;max-height:none;min-height:0;z-index:0}.end>.say{grid-column:1/7;align-self:center}.end h2{--f:Bangers;--fs:clamp(56px,8vw,122px);--h:#e9e5f2}.end .say>p{background:#07060b;border:2px solid #c9bfe8;padding:9px 15px;width:fit-content;margin-top:12px;transform:rotate(-.7deg)}.end .say>p.go{background:none;border:0;padding:0;gap:12px}.end .go a{background:#e9e5f2;color:#07060b;padding:10px 15px;text-decoration:none;box-shadow:4px 5px 0 #c4266e}.end .go a:hover{background:#ff6f9f}.end .say>p.when{opacity:1}
+[hidden]{display:none!important}
+dialog{margin:auto;border:4px solid #d9d3e2;padding:0;background:#0b0817;color:inherit;width:min(1200px,96vw);max-height:96vh}dialog::backdrop{background:rgb(5 4 11/.92)}
+#v-img{display:block;width:100%;max-height:78vh;object-fit:contain}.v-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:14px 18px}.v-btn{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:899px){
+ body{font-size:20px}nav{gap:7px;font-size:18px}nav a{padding:6px 10px}
+ .act{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:112px 14px 122px}.panel{height:calc((100vw - 28px)*1.1);max-height:none;min-height:0}.act>.say{order:0}
+ .act:not(.list,.awards,.photos,.end) h2{margin:-22px 0 0 4px!important}.claim{margin-left:0;max-width:100%;font-size:24px}
+ #teams .in1,#teams .say{align-self:stretch} .in1,.in2{height:auto;margin:22px 0 0!important}.in2{margin-top:10px!important}
+ #ghost{--fs:25vw}#tars{--fs:18.5vw}#ignis{--fs:24vw}#ghostwall{--fs:23vw}#chronon{--fs:14.6vw}#ftc{--fs:14vw}#teams h2{font-size:12.4vw}
+ .txt{padding:28px 18px 20px}#ghost .txt{padding:32px 22px 22px;margin-right:12px}#tars .txt{font-size:25px;padding:36px 10px 12px 44px;background-size:auto}#ignis .txt{border-radius:120px 14px 110px 14px/14px 160px 14px 160px;padding:30px 20px 24px}#chronon .txt{margin:0 14px 0 4px}#ftc .txt{margin-right:20px}
+ .list{padding-inline:20px}.cols{grid-template-columns:minmax(0,1fr)}.top{align-items:flex-start;flex-direction:column;gap:6px}.rac{align-self:flex-end}#more h2{--fs:19vw}#rac-say{max-width:calc(100vw - 238px);font-size:20px;padding:10px 13px}
+ .awards,.photos{padding-inline:20px}.covers{grid-template-columns:minmax(0,1fr);gap:44px}.cov{max-width:320px;margin-inline:auto}.cov h3{font-size:66px}.awards h2{--fs:12.5vw}#photos h2{--fs:13vw}
+ .end{min-height:100vh;min-height:100svh;padding-bottom:40px;justify-content:flex-end}.end h2{--fs:19vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.panel{transform:rotate(var(--rr,0deg))}}

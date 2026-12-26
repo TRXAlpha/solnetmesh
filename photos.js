@@ -56,7 +56,7 @@ PHOTOS.forEach(([id, set, r, big, ex, cap]) => {
   const [mm, f, sh, iso] = ex.split(' '), text = cap || (set === 4 ? 'Empire of the Sun at Arenele Romane.' : set === 3 ? 'BIAS 2026, after dark.' : 'Bucharest International Air Show, 2026.');
   INFO[id] = [text, id.startsWith('sony') ? 'Sony RX100 III' : 'Nikon D5100', mm + 'mm', 'f/' + f, sh, iso];
   const b = document.createElement('button'); b.type = 'button'; b.dataset.photo = id; b.dataset.c = set; b.style.cssText = `--r:${r};--k:${big ? 1.55 : 1}`;
-  b.innerHTML = `<img src="photos/${id}-thumb.jpg" width="720" height="${Math.round(720 / r)}" loading="lazy" alt="">`; b.firstChild.alt = text; wallEl.append(b);
+  b.innerHTML = `<img src="photos/${id}-edited.jpg" width="720" height="${Math.round(720 / r)}" loading="lazy" alt="">`; b.firstChild.alt = text; wallEl.append(b);
 });
 document.querySelector('.filters').innerHTML = `<button type="button" data-f="" aria-pressed="true">All ${PHOTOS.length}</button>` + SETS.map((s, i) => `<button type="button" data-f="${i}" aria-pressed="false">${s}</button>`).join('');
 

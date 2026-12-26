@@ -55,7 +55,7 @@
     <div>
       <a class="back" href="../#chronon"><span class="ib"></span>All work</a>
       <h1 id="t">Chronon. Find the signals that <span class="a">agree.</span></h1>
-      <p class="lede">A research tool we built at a hackathon. It looks for the same hidden structure in three different pictures of a universe, then asks how often that much agreement would happen by pure chance.</p>
+      <p class="lede">Three pictures of one universe, one hidden structure, one hackathon. Chronon looks for the thing all three pictures agree on. Then it asks the annoying question: how often would that happen by luck?</p>
       <ul class="facts">
         <li><span class="k">Built for</span><span class="v">From Algorithms to Neurons, 2026</span></li>
         <li><span class="k">Team</span><span class="v">Four of us</span></li>
@@ -72,34 +72,34 @@
   </section>
 
   <section class="block wrap" aria-labelledby="plain-t">
-    <h2 class="h2" id="plain-t">Three photos of the same sky</h2>
-    <p class="sub">Imagine three cameras pointed at the same patch of universe, each seeing something different. A random blob in one photo usually means nothing in the other two. If the same structure shows up in all three, that is worth a second look.</p>
+    <h2 class="h2" id="plain-t">One sky, three witnesses</h2>
+    <p class="sub">Point three very different cameras at one patch of universe. Each of them will show you a blob sooner or later, because blobs are cheap. The same blob in the same place in all three is not.</p>
     <div class="probes">
       <ul class="probe-list">
-        <li><div><b>The leftover heat of the Big Bang</b><span>A CMB-like map: the faint glow that still fills the sky.</span></div></li>
-        <li><div><b>Where galaxies clump</b><span>A galaxy-density map: crowded regions and empty voids.</span></div></li>
-        <li><div><b>Light bending around mass</b><span>A weak-lensing map: how much the background light is distorted.</span></div></li>
+        <li><div><b>The leftover heat of the Big Bang</b><span>A CMB-like map. The oldest light there is, still glowing faintly everywhere.</span></div></li>
+        <li><div><b>Where galaxies clump</b><span>A galaxy-density map. Some places are crowded, some are very empty.</span></div></li>
+        <li><div><b>Light bending around mass</b><span>A weak-lensing map. It shows how far the light behind got pulled out of shape.</span></div></li>
       </ul>
       <figure class="wide" style="margin:0">
         <div class="media zoom" style="aspect-ratio:1736/603" data-src="../media/chronon/probes.jpg" data-cap="The same planted structure, circled, in all three probes" data-group="chronon"><img src="../media/chronon/probes.jpg" alt="Three noisy blue and yellow maps side by side, each with the same bright structure circled in the upper right" loading="lazy"></div>
-        <figcaption>The same planted structure, circled in all three probes. Chronon found it and scored it 0.95 for cross-probe agreement.</figcaption>
+        <figcaption>The circle marks the structure we planted, once per map. Chronon found it without our help and gave the agreement a 0.95.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="block wrap" id="how" aria-labelledby="how-t">
     <h2 class="h2" id="how-t">How it works</h2>
-    <p class="sub">All three maps are generated on purpose. Synthetic data means we know the right answer, so we can check whether the scanner actually works before trusting it with anything real.</p>
+    <p class="sub">We made the maps ourselves, so we know the right answer. That is the point: a scanner that can’t find what you hid should not be trusted with a real sky.</p>
     <ol class="steps">
-      <li><div class="v">Seed</div><h4>Build a universe</h4><p>One random 2D matter field: clumps, voids and filaments from a seed.</p></li>
-      <li><div class="v">Transform</div><h4>Photograph it three ways</h4><p>The same field becomes a CMB-like, galaxy and lensing map.</p></li>
-      <li><div class="v">Plant</div><h4>Hide one signal</h4><p>One world gets a structure placed in all three maps. The control world gets nothing.</p></li>
-      <li><div class="v">Scan</div><h4>Look for agreement</h4><p>Correlation between probes plus a small learned matcher score every candidate.</p></li>
-      <li><div class="v">Rarity</div><h4>Compare against chance</h4><p>The match is ranked against 100 ordinary universes, with a confidence interval.</p></li>
+      <li><div class="v">Seed</div><h4>Build a universe</h4><p>A seed grows into a random 2D field of matter, with clumps, voids and filaments.</p></li>
+      <li><div class="v">Transform</div><h4>Photograph it three ways</h4><p>That one field turns into three maps: CMB-like, galaxies and lensing.</p></li>
+      <li><div class="v">Plant</div><h4>Hide one signal</h4><p>One world gets the same structure in every map. The control world gets nothing, and has to stay quiet.</p></li>
+      <li><div class="v">Scan</div><h4>Look for agreement</h4><p>Every candidate gets a score from the correlation between maps and a small learned matcher.</p></li>
+      <li><div class="v">Rarity</div><h4>Compare against chance</h4><p>100 ordinary universes try to beat the match. The ranking comes with a confidence interval.</p></li>
     </ol>
     <figure class="wide" style="margin:32px 0 0">
       <div class="media zoom" style="aspect-ratio:1764/400" data-src="../media/chronon/dossier-stats.jpg" data-cap="The candidate dossier" data-group="chronon"><img src="../media/chronon/dossier-stats.jpg" alt="Candidate dossier numbers: cross-probe score 0.95, learned match confidence 1.00, 96.5 percent held-out accuracy, 3 of 4 robustness checks" loading="lazy"></div>
-      <figcaption>The dossier for one candidate. The planted signature deliberately fails its random-alignment check, and the app shows that failure instead of hiding it.</figcaption>
+      <figcaption>One candidate’s file. The planted signature fails its random-alignment check, by design, and the app puts that failure on the screen.</figcaption>
     </figure>
   </section>
 
@@ -107,13 +107,13 @@
     <div class="guard">
       <div>
         <h2 class="h2" id="guard-t">What it does not claim</h2>
-        <p class="sub">A demo that finds patterns is easy. One that tells you how much to trust them is harder, and that is the point of Chronon.</p>
+        <p class="sub">Finding a pattern is the easy half. The hard half is to say how far you can trust it.</p>
       </div>
       <ul>
-        <li>It is a validation experiment. <span>The rarity score is a prototype metric, not a publishable p-value.</span></li>
-        <li>The reference universes are toy simulations. <span>A Gaussian random field and a 2D particle-mesh model, not full N-body physics.</span></li>
-        <li>Only one map can be real. <span>An adapter can swap in the SDSS DR17 galaxy catalogue; the other two stay synthetic.</span></li>
-        <li>It never claims new physics. <span>No evidence against the standard model of cosmology, and no real discovery.</span></li>
+        <li>It tests a method. <span>The rarity score is a prototype. Nobody should publish it as a p-value.</span></li>
+        <li>The 100 universes are toys. <span>They come from a Gaussian random field and a 2D particle-mesh model, not from full N-body physics.</span></li>
+        <li>At most one map is real. <span>You can plug in the SDSS DR17 galaxy catalogue. The other two stay synthetic.</span></li>
+        <li>There is no discovery here. <span>The standard model of cosmology is fine.</span></li>
       </ul>
     </div>
   </section>

@@ -80,8 +80,8 @@ h3{font:400 27px/1.1 "Patrick Hand SC","Patrick Hand",cursive}.pair h3{font:400 
 #rac-say:after{content:"";position:absolute;right:-20px;top:22px;border:10px solid transparent;border-left:20px solid #e9e5f2;border-right:0}.rac.on #rac-say{opacity:1;transform:none}
 /* covers */
 .awards h2{position:relative;z-index:3;--f:Bangers;--fs:clamp(44px,5.8vw,84px);--h:#e9e5f2;max-width:17em;line-height:1}
-.covers{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:34px}
-.cov{position:relative;background:#0a0814;border:5px solid #d9d3e2;outline:4px solid #07060b;box-shadow:11px 13px 0 4px #000,16px 18px 0 4px var(--k);margin-bottom:34px;transition:transform .25s steps(3)}.covers article:nth-child(1) .cov{transform:rotate(-1.8deg)}.covers article:nth-child(2) .cov{transform:rotate(1.3deg) translateY(12px)}.covers article:nth-child(3) .cov{transform:rotate(-.6deg)}.covers article:hover .cov{transform:rotate(0) translateY(-10px)}
+.covers{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:56px 36px;margin-top:34px}.covers article{width:calc((100% - 72px)/3)}
+.cov{position:relative;background:#0a0814;border:5px solid #d9d3e2;outline:4px solid #07060b;box-shadow:11px 13px 0 4px #000,16px 18px 0 4px var(--k);margin-bottom:34px;transition:transform .25s steps(3)}.covers article:nth-child(1) .cov{transform:rotate(-1.8deg)}.covers article:nth-child(2) .cov{transform:rotate(1.3deg) translateY(12px)}.covers article:nth-child(3) .cov{transform:rotate(-.6deg)}.covers article:nth-child(4) .cov{transform:rotate(1.1deg)}.covers article:nth-child(5) .cov{transform:rotate(-1.4deg) translateY(8px)}.covers article:hover .cov{transform:rotate(0) translateY(-10px)}
 .cov h3{position:absolute;z-index:3;left:0;right:0;top:8px;text-align:center;font:400 clamp(44px,5.4vw,82px)/1 Bangers,Impact;color:var(--k);-webkit-text-stroke:9px #07060b;paint-order:stroke fill}
 .cov .panel{height:auto;min-height:0;max-height:none;aspect-ratio:3/4;overflow:hidden}.cov>p{position:absolute;z-index:3;right:-14px;bottom:16px;background:var(--k);color:#07060b;font:400 25px/1.1 "Patrick Hand SC",cursive;padding:8px 14px;transform:rotate(-3deg);box-shadow:4px 5px 0 #000}
 /* photos */
@@ -101,7 +101,7 @@ dialog{margin:auto;border:4px solid #d9d3e2;padding:0;background:#0b0817;color:i
  #ghost{--fs:25vw}#tars{--fs:18.5vw}#ignis{--fs:24vw}#ghostwall{--fs:23vw}#chronon{--fs:14.6vw}#ftc{--fs:14vw}#teams h2{font-size:12.4vw}
  .txt{padding:28px 18px 20px}#ghost .txt{padding:32px 22px 22px;margin-right:12px}#tars .txt{font-size:25px;padding:36px 10px 12px 44px;background-size:auto}#ignis .txt{border-radius:120px 14px 110px 14px/14px 160px 14px 160px;padding:30px 20px 24px}#chronon .txt{margin:0 14px 0 4px}#ftc .txt{margin-right:20px}
  .list{padding-inline:20px}.cols{grid-template-columns:minmax(0,1fr)}.top{align-items:flex-start;flex-direction:column;gap:6px}.rac{align-self:flex-end}#more h2{--fs:19vw}#rac-say{max-width:calc(100vw - 238px);font-size:20px;padding:10px 13px}
- .awards,.photos{padding-inline:20px}.covers{grid-template-columns:minmax(0,1fr);gap:44px}.cov{max-width:320px;margin-inline:auto}.cov h3{font-size:66px}.awards h2{--fs:12.5vw}#photos h2{--fs:13vw}
+ .awards,.photos{padding-inline:20px}.covers{gap:44px}.covers article{width:100%}.cov{max-width:320px;margin-inline:auto}.cov h3{font-size:66px}.awards h2{--fs:12.5vw}#photos h2{--fs:13vw}
  .end{min-height:100vh;min-height:100svh;padding-bottom:40px;justify-content:flex-end}.end h2{--fs:19vw}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.panel{transform:rotate(var(--rr,0deg))}}
